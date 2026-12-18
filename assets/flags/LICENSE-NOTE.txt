@@ -1,0 +1,2 @@
+Flags in assets/flags/ (sa.svg, us.svg) are from flag-icons by Panayiotis Lipiridis, MIT License:
+https://github.com/lipis/flag-icons
