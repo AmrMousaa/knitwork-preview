@@ -251,6 +251,22 @@ html[dir="rtl"] .rows li::before{--o:right}
 .rows strong{font:700 21px/1.3 var(--f-text);letter-spacing:-.01em}
 html[lang="ar"] .rows strong{font-family:var(--f-display);letter-spacing:0;font-size:19px;line-height:1.5}
 .rows p{color:var(--muted);max-width:44ch}
+/* the seam: a line of stitches runs down the start side; each stage is a button sewn onto it */
+.seam{position:relative;--g:40px}
+.seam .rows{padding-inline-start:var(--g)}
+.seam::before{content:"";position:absolute;inset-inline-start:calc(var(--g) / 2 - 1px);top:24px;bottom:24px;width:2px;background:repeating-linear-gradient(var(--navy) 0 7px,transparent 7px 13px)}
+.seam.has-svg::before{display:none}
+.seam__svg{position:absolute;inset-inline-start:0;top:0;width:var(--g);height:100%;overflow:visible;pointer-events:none}
+.seam__chalk{fill:none;stroke:var(--line-strong);stroke-width:1.5;stroke-dasharray:2 6;stroke-linecap:round}
+.seam__thread{fill:none;stroke:var(--navy);stroke-width:2.2;stroke-dasharray:7 6;stroke-linecap:round}
+.seam__btn circle{transition:fill .35s,stroke .35s}
+.seam__btn .b{fill:var(--bg);stroke:var(--line-strong);stroke-width:1.5}
+.seam__btn .h{fill:var(--line-strong)}
+.seam__btn.on .b{fill:var(--navy);stroke:var(--navy)}
+.seam__btn.on .h{fill:#fff}
+.seam__needle{opacity:0;transition:opacity .3s}
+.seam.is-sewing .seam__needle{opacity:1}
+@media (min-width:1024px){.seam{--g:56px}}
 @media (min-width:1024px){
   .pr{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
   .pr__side{position:sticky;top:calc(var(--nav) + 40px)}
@@ -379,11 +395,14 @@ html.kn-m [data-io]:not(.is-in) .ln > span{transform:translateY(105%)}
 html.kn-m [data-ph] img{clip-path:inset(0 0 0 0);transition:clip-path 800ms var(--m-io),transform 1200ms var(--m-smooth);transition-delay:calc(var(--i,0) * 80ms)}
 html.kn-m [data-ph]:not(.is-in) img{clip-path:inset(100% 0 0 0);transform:scale(1.12)}
 html.kn-m [data-ph].is-done img{transition:transform .6s var(--ease)}
-/* the moment: each rule draws across, then its number and words settle */
-html.kn-m .rows li::before{transition:transform 900ms var(--m-io);transition-delay:calc(var(--i) * 160ms)}
-html.kn-m .rows:not(.is-in) li::before{transform:scaleX(0)}
-html.kn-m .rows li > *{transition:opacity 700ms var(--m-smooth),transform 700ms var(--m-smooth);transition-delay:calc(var(--i) * 160ms + 280ms)}
-html.kn-m .rows:not(.is-in) li > *{opacity:0;transform:translateY(14px)}
+/* the moment: as you scroll, a needle sews the seam down the page. Each stage's button is sewn on as the thread
+   reaches it, then its rule draws across and its number and words settle. Scrolling back unpicks the seam. */
+html.kn-m .seam.has-svg .rows li::before{transition:transform 700ms var(--m-io)}
+html.kn-m .seam.has-svg .rows li:not(.on)::before{transform:scaleX(0)}
+html.kn-m .seam.has-svg .rows li > *{transition:opacity 500ms var(--m-smooth),transform 600ms var(--m-smooth)}
+html.kn-m .seam.has-svg .rows li:not(.on) > *{opacity:.28;transform:translateY(10px)}
+html.kn-m .seam__btn{transform-box:fill-box;transform-origin:center;transition:transform 450ms var(--m-snappy,cubic-bezier(.34,1.56,.64,1))}
+html.kn-m .seam__btn:not(.on){transform:scale(.7)}
 html.kn-m .sc:active,html.kn-m .dd a:active,html.kn-m .band a:active{transform:scale(.985);transition:transform 160ms var(--m-snappy)}
 @supports (interpolate-size:allow-keywords){
   html.kn-m{interpolate-size:allow-keywords}
@@ -491,13 +510,15 @@ html.kn-m{scroll-behavior:smooth}
         </div>
         <div class="ph" data-ph data-io><img src="assets/development-800.webp" alt="Technical drawing of a shirt with measurements" loading="lazy" width="800" height="533"></div>
       </div>
-      <ol class="rows" data-io>
+      <div class="seam" data-seam>
+      <ol class="rows">
         <li style="--i:0"><span class="n">01</span><strong>Request</strong><p>Choose a service and attach references, images or measurements.</p></li>
         <li style="--i:1"><span class="n">02</span><strong>Quotation</strong><p>A written scope, cost and timeline to approve before work starts.</p></li>
         <li style="--i:2"><span class="n">03</span><strong>Production</strong><p>Work begins, and progress updates appear in your account.</p></li>
         <li style="--i:3"><span class="n">04</span><strong>Quality check</strong><p>Each order is reviewed before dispatch.</p></li>
         <li style="--i:4"><span class="n">05</span><strong>Delivery</strong><p>Receive your order, with revisions available within the agreed period.</p></li>
       </ol>
+      </div>
     </div>
   </section>
 
@@ -800,6 +821,67 @@ html.kn-m{scroll-behavior:smooth}
     })},{rootMargin:'1000px 0px 1000px 0px'});
     document.querySelectorAll('[data-ph]').forEach(function(e){pre.observe(e)});
   }catch(err){h.classList.remove('kn-m')}
+})();
+</script>
+<script>
+/* the seam: built from where each stage number sits, so it follows any row height, font or language */
+(function(){
+  var h=document.documentElement,box=document.querySelector('[data-seam]');if(!box)return;
+  var ol=box.querySelector('.rows'),lis=[].slice.call(ol.children),NS='http://www.w3.org/2000/svg';
+  var live=h.classList.contains('kn-m'),svg,thread,draw,needle,btns=[],samples=[],stops=[],L=0,raf=0;
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+  function build(){
+    if(svg)svg.remove();btns=[];stops=[];samples=[];
+    var g=box.getBoundingClientRect(),w=parseFloat(getComputedStyle(box).getPropertyValue('--g'))||40,x=w/2,a=Math.min(14,w/3);
+    var ys=lis.map(function(li){var n=li.querySelector('.n').getBoundingClientRect();return n.top-g.top+Math.min(n.height/2,26)});
+    var d='M'+x+' '+(ys[0]-30)+' L'+x+' '+ys[0];
+    for(var i=1;i<ys.length;i++){var y0=ys[i-1],y1=ys[i],dy=y1-y0,s=i%2?1:-1;
+      d+=' C'+(x+a*s)+' '+(y0+dy*.33)+' '+(x-a*s)+' '+(y0+dy*.67)+' '+x+' '+y1}
+    d+=' L'+x+' '+(ys[ys.length-1]+30);
+    svg=el('svg',{'class':'seam__svg','aria-hidden':'true',width:w,height:g.height,viewBox:'0 0 '+w+' '+g.height},null);
+    el('path',{'class':'seam__chalk',d:d},svg);
+    /* the stitches stay stitches: a solid copy of the line, drawn into a mask, reveals them */
+    var m=el('mask',{id:'seam-m',maskUnits:'userSpaceOnUse',x:-40,y:-40,width:w+80,height:g.height+80},el('defs',{},svg));
+    draw=el('path',{d:d,fill:'none',stroke:'#fff','stroke-width':14},m);
+    thread=el('path',{'class':'seam__thread',d:d,mask:'url(#seam-m)'},svg);
+    L=thread.getTotalLength();
+    for(var k=0;k<=240;k++){var p=thread.getPointAtLength(L*k/240);samples.push([p.y,L*k/240])}
+    ys.forEach(function(y){
+      var b=el('g',{'class':'seam__btn'},svg);el('circle',{'class':'b',cx:x,cy:y,r:9},b);
+      [[-2.6,-2.6],[2.6,-2.6],[-2.6,2.6],[2.6,2.6]].forEach(function(o){el('circle',{'class':'h',cx:x+o[0],cy:y+o[1],r:1.35},b)});
+      btns.push(b);stops.push(lenAt(y));
+    });
+    if(live){
+      draw.style.strokeDasharray='0 '+L;
+      needle=el('g',{'class':'seam__needle'},svg);
+      el('path',{d:'M-3 0 Q-3 -2.4 1 -2.4 L24 -1.3 L33 0 L24 1.3 L1 2.4 Q-3 2.4 -3 0 Z',fill:'#9a9aa6',stroke:'#5d5d6a','stroke-width':.8},needle);
+      el('ellipse',{cx:2.6,cy:0,rx:2.4,ry:.75,fill:'#e8e8e6'},needle);
+      el('path',{d:'M3 -1.6 L30 -.3',stroke:'#fff','stroke-opacity':.55,'stroke-width':.7,fill:'none'},needle);
+    }
+    box.insertBefore(svg,ol);box.classList.add('has-svg');
+    if(live)tick();else{lis.forEach(function(li){li.classList.add('on')});btns.forEach(function(b){b.classList.add('on')})}
+  }
+  function lenAt(y){for(var i=1;i<samples.length;i++)if(samples[i][0]>=y){var a=samples[i-1],b=samples[i],t=(y-a[0])/((b[0]-a[0])||1);return a[1]+(b[1]-a[1])*t}return L}
+  /* the thread ends where the reading line (60% down the screen) crosses the seam */
+  function tick(){
+    raf=0;if(!thread)return;
+    var g=box.getBoundingClientRect(),y=innerHeight*.6-g.top,len=y<=samples[0][0]?0:lenAt(y);
+    len=Math.max(0,Math.min(L,len));
+    draw.style.strokeDasharray=len+' '+(L+1);
+    var p=thread.getPointAtLength(len),q=thread.getPointAtLength(Math.min(L,len+2)),r=thread.getPointAtLength(Math.max(0,len-2));
+    var ang=Math.atan2(q.y-r.y,q.x-r.x)*180/Math.PI;
+    needle.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+ang+')');
+    box.classList.toggle('is-sewing',len>0&&len<L-1);
+    stops.forEach(function(s,i){var on=len>=s-1;btns[i].classList.toggle('on',on);lis[i].classList.toggle('on',on)});
+  }
+  function q(){if(!raf)raf=requestAnimationFrame(tick)}
+  try{
+    build();
+    if(live){addEventListener('scroll',q,{passive:true});addEventListener('resize',q)}
+    var lastW=box.offsetWidth,lastH=box.offsetHeight;
+    if('ResizeObserver' in window)new ResizeObserver(function(){if(box.offsetWidth!==lastW||box.offsetHeight!==lastH){lastW=box.offsetWidth;lastH=box.offsetHeight;build()}}).observe(box);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(build);
+  }catch(e){box.classList.remove('has-svg');lis.forEach(function(li){li.classList.add('on')})}
 })();
 </script>
 </body>
