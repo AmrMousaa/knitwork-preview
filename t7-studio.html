@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-template="studio">
+<head>
+<script>document.documentElement.classList.add('js')</script>
+<style>html:not(.js) .nav__toggle{display:none}</style>
+<meta charset="utf-8">
+<script>(function(h){var l;try{l=(location.search.match(/[?&]lang=(ar|en)/)||[])[1]||localStorage.getItem('kn-lang')}catch(e){}if(l==='ar'){h.lang='ar';h.dir='rtl'}})(document.documentElement)</script>
+<script>(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(navigator.webdriver&&!/[?&]motion/.test(location.search))return;h.classList.add('kn-m')})(document.documentElement)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Knitwork Studio: clothing design, sourcing and manufacturing</title>
+<meta name="description" content="Knitwork designs, sources and manufactures clothing to your specification, with one team accountable from the first sketch to delivery.">
+<meta name="theme-color" content="#070736">
+<meta property="og:title" content="Knitwork Studio: clothing design, sourcing and manufacturing">
+<meta property="og:description" content="One team accountable from the first sketch to delivery.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/t7/tee.webp">
+<link rel="icon" href="assets/knitwork-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+/* Template 7 · Studio. Built on reference d18: a light stone page, one photographed object with a giant two-tone word
+   running across it, a slanted navy band under the hero, an editorial studio block with figures in a column,
+   and condensed capitals for every heading. Navy #070736 is the client's identity colour. One stylesheet, both directions. */
+:root{
+  --bg:#e8e8e6; --stone-2:#dcdcd9; --paper:#f6f6f5; --ink:#111117; --ink-2:#33333b; --muted:#55555c;
+  --line:#cfcfcb; --line-strong:#adadb0;
+  --navy:#070736; --navy-2:#15155c; --navy-3:#24247a; --on-navy:#fff; --on-navy-2:#c4c4e0; --line-navy:rgba(255,255,255,.16);
+  --err:#a8201a;
+  --accent:var(--navy); --accent-dark:var(--navy-2); --on-accent:#fff; --focus:var(--navy);
+  --f-display:"Archivo","Noto Kufi Arabic",sans-serif; --f-text:"Archivo","Noto Sans Arabic",sans-serif; --display-weight:800;
+  --r-btn:10px; --r-lg:16px; --r-sm:10px; --nav-bg:transparent;
+  --dir:1;
+}
+html[dir="rtl"]{--dir:-1}
+html[lang="ar"]{--f-display:"Noto Kufi Arabic",sans-serif;--f-text:"Noto Sans Arabic",sans-serif}
+[id]{scroll-margin-top:calc(var(--nav) + 8px)}
+body{background:var(--bg);font-variation-settings:"wdth" 100}
+
+/* type: condensed capitals for display; Arabic keeps its own heavy Kufi */
+.cap{font-family:var(--f-display);font-weight:800;font-stretch:72%;font-variation-settings:"wdth" 72;text-transform:uppercase;line-height:.94;letter-spacing:-.01em}
+html[lang="ar"] .cap{font-variation-settings:normal;font-stretch:normal;text-transform:none;line-height:1.35;letter-spacing:0;font-weight:800}
+.ln{display:block;overflow:hidden;padding-bottom:.04em}
+html[lang="ar"] .ln{padding-bottom:.1em}
+.ln > span{display:block}
+main h2.cap{font-size:clamp(40px,11vw,56px)}
+html[lang="ar"] main h2.cap{font-size:clamp(30px,8vw,42px)}
+@media (min-width:1024px){main h2.cap{font-size:clamp(54px,4.5vw,72px)}html[lang="ar"] main h2.cap{font-size:clamp(38px,3.1vw,50px)}}
+.eb{display:inline-flex;align-items:center;gap:10px;font:700 13px/1 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+html[lang="ar"] .eb{letter-spacing:0;font-size:14px}
+.eb::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.hd{display:grid;gap:18px;margin-bottom:36px}
+.hd p{color:var(--muted);max-width:46ch}
+.hd .lk{justify-self:start}
+@media (min-width:1024px){.hd{margin-bottom:56px}.hd p{font-size:18px}}
+
+/* buttons: a navy block with the arrow in a white disc, as in d18 */
+.btn{font-weight:600;letter-spacing:.01em}
+.btn--primary{padding-inline:22px 8px;gap:14px}
+.btn .disc{width:36px;height:36px;border-radius:50%;background:#fff;color:var(--navy);display:grid;place-items:center;flex:none;transition:transform .25s var(--ease)}
+.btn .disc svg{width:16px;height:16px}
+.btn--primary:hover .disc{transform:translateX(calc(3px * var(--dir))) rotate(calc(-45deg * var(--dir)))}
+html[dir="rtl"] :is(.disc,.arw,.lk,.hint) svg{scale:-1 1}
+.lk{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;font-size:15px;text-decoration:none;color:var(--ink);letter-spacing:.02em;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1.5px no-repeat;transition:background-size .3s var(--ease)}
+html[dir="rtl"] .lk{background-position:100% 100%}
+.lk svg{width:16px;height:16px;transition:transform .25s var(--ease)}
+.lk:hover svg,a:hover .lk svg{transform:translate(calc(3px * var(--dir)),-3px)}
+
+/* nav: the white logo on a navy block, plain links, language and the action at the end */
+.nav{border-bottom:1px solid transparent;transition:background-color .3s,border-color .3s,transform 380ms cubic-bezier(.22,1,.36,1)}
+.nav.is-scrolled{background:rgba(232,232,230,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.nav.is-hidden{transform:translateY(-100%)}
+.nav .wrap{gap:12px}
+.nav__logo{background:var(--navy);border-radius:10px;padding:0 14px;height:44px;transition:background-color .2s,transform .2s var(--ease)}
+.nav__logo:hover{background:var(--navy-2);transform:translateY(-1px)}
+.nav__logo img{height:19px}
+.nav__links a{font-size:15px;font-weight:500;color:var(--ink-2)}
+.nav__links a:hover,.nav__links a[aria-current]{color:var(--ink)}
+.nav__links a[aria-current]{background-size:100% 1.5px}
+.nav__end{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.nav__toggle{border-color:var(--line-strong)}
+.lang{height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding-inline:10px 14px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:600 14px/1 var(--f-text);cursor:pointer;transition:background-color .2s,border-color .2s}
+.lang:hover{border-color:var(--ink);background:var(--paper)}
+.lang__opt{display:inline-flex;align-items:center;gap:8px}
+.flag{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--line-strong)}
+html[lang="en"] .lang [data-for="en"],html[lang="ar"] .lang [data-for="ar"]{display:none}
+.nav__cta{display:none}
+.nav__cta .btn{min-height:44px;font-size:15px;padding-inline:18px 5px;gap:12px}
+.nav__cta .disc{width:34px;height:34px}
+@media (max-width:639px){.lang{padding:0;width:44px}.lang__t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav__toggle{margin-inline-start:0!important}}
+@media (min-width:640px){.nav__cta{display:block;margin:0}}
+@media (min-width:1024px){.nav__logo{height:46px;padding:0 18px}.nav__logo img{height:22px}.nav__links{margin-inline-start:40px;gap:32px}.nav__end{margin-inline-start:auto}}
+.sheet{background:var(--bg)}
+.sheet a:not(.btn){font-family:var(--f-display);font-weight:800;font-size:30px;font-variation-settings:"wdth" 72;text-transform:uppercase;border-bottom-color:var(--line)}
+html[lang="ar"] .sheet a:not(.btn){font-variation-settings:normal;text-transform:none;font-size:22px}
+
+/* hero: the object in its frame, the copy at the start, the brand word across both */
+.hero{padding-bottom:0!important;display:flex;flex-direction:column}
+.hero .wrap.hx{flex:1;display:flex;flex-direction:column;gap:28px;padding-top:12px}
+.hero h1{font:600 clamp(28px,7.4vw,34px)/1.16 var(--f-text);letter-spacing:-.02em;max-width:20ch;color:var(--ink)}
+html[lang="ar"] .hero h1{font-family:var(--f-display);font-weight:700;letter-spacing:0;line-height:1.5;font-size:clamp(24px,6.4vw,30px)}
+.hero .lead{color:var(--muted);font-size:16px;max-width:38ch;margin:16px 0 24px}
+.stage{position:relative;container-type:inline-size;aspect-ratio:4/5;max-height:72svh}
+.stage__ph{position:absolute;inset:0 0 9cqi 0;border-radius:var(--r-lg);overflow:hidden;background:var(--stone-2)}
+.stage__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.word{position:absolute;inset-inline:0;bottom:0;display:flex;justify-content:space-between;direction:ltr;font-family:"Archivo",sans-serif;font-weight:800;font-variation-settings:"wdth" 62;font-stretch:62%;font-size:28cqi;line-height:.76;letter-spacing:0;color:var(--ink);user-select:none;pointer-events:none;overflow:hidden;padding-top:.04em}
+.word > span{display:block}
+.word--on{color:#fff;clip-path:inset(100% 0 0 0)}
+/* phone: the photograph fills the first screen edge to edge, KNITWORK is set across its foot in white,
+   and a navy panel with a slanted top carries the line and the action, running on into the services band. */
+@media (max-width:639px){
+  main > section.hero{padding-top:0}
+  .hero .wrap.hx{gap:0;padding:0;min-height:100svh}
+  .stage{order:-1;aspect-ratio:auto;flex:1 0 auto;height:auto;min-height:360px;max-height:none}
+  .stage__ph{inset:0 calc(-1 * var(--gut));border-radius:0}
+  .stage__ph img{object-position:40% 30%}
+  .stage__ph::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(to top,rgba(7,7,54,.5),rgba(7,7,54,0));pointer-events:none}
+  .stage .word:not(.word--on){display:none}
+  .stage .word--on{clip-path:none!important;bottom:46px;z-index:2}
+  .hero__copy{position:relative;z-index:3;margin:-34px calc(-1 * var(--gut)) 0;padding:46px var(--gut) 26px;color:#fff;background:var(--navy);clip-path:polygon(0 34px,100% 0,100% 100%,0 100%)}
+  html[dir="rtl"] .hero__copy{clip-path:polygon(0 0,100% 34px,100% 100%,0 100%)}
+  .hero h1{color:#fff;font:800 clamp(32px,9.6vw,42px)/.94 var(--f-display);font-stretch:72%;font-variation-settings:"wdth" 72;text-transform:uppercase;letter-spacing:-.005em;max-width:none}
+  html[lang="ar"] .hero h1{font:800 clamp(28px,8vw,34px)/1.4 var(--f-display);font-variation-settings:normal;text-transform:none;letter-spacing:0}
+  .hero .lead{display:none}
+  .hero .btn-row{margin-top:22px}
+  .hero .btn-row .btn{width:100%;justify-content:space-between;background:#fff;color:var(--navy)}
+  .hero .btn-row .btn .disc{background:var(--navy);color:#fff}
+  .hero .btn-row .btn:hover{background:#e9e9f5}
+  .band{margin-top:-1px;padding-top:28px}
+  .band::before{transform:none}
+  html.kn-m .band::before{animation:none}
+  html.kn-m .stage__ph{animation:none}
+  html.kn-m .stage .word--on{animation:none}
+  html.kn-m .hero__copy{animation:kn-rise 800ms var(--m-smooth) 380ms both}
+  html.kn-m .hero__copy > *{animation:none}
+  .nav:not(.is-scrolled) :is(.lang,.nav__toggle){background:rgba(246,246,245,.82);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+@media (min-width:640px){.stage{aspect-ratio:5/4;max-height:none}}
+@media (min-width:1024px){
+  .hero .wrap.hx{display:grid;grid-template-areas:"a";padding-top:20px}
+  .hx > *{grid-area:a}
+  .hero__copy{position:relative;z-index:2;align-self:start;width:36%;padding-top:clamp(24px,4.5vh,72px)}
+  .hero h1{font-size:clamp(30px,2.45vw,38px);max-width:18ch}
+  html[lang="ar"] .hero h1{font-size:clamp(26px,2vw,32px);max-width:none}
+  .hero .lead{font-size:17px;margin:20px 0 32px}
+  .stage{aspect-ratio:auto;min-height:max(600px,calc(100svh - var(--nav) - 150px))}
+  .stage__ph{inset:0 0 0 40%}
+  html[dir="rtl"] .stage__ph{inset:0 40% 0 0}
+  .stage .word{bottom:2.4cqi}
+  .stage__ph img{object-position:50% 46%}
+  .word{font-size:30cqi}
+}
+
+/* the band: d18's slanted dark strip, here navy, carrying the four services */
+.band{position:relative;margin-top:-1px;padding:48px 0 0;color:var(--on-navy);isolation:isolate}
+.band::before{content:"";position:absolute;inset:0 0 -44px;z-index:-1;background:var(--navy);transform:skewY(calc(2deg * var(--dir)));transform-origin:var(--o,left) top}
+html[dir="rtl"] .band::before{--o:right}
+.band .wrap{display:grid;gap:20px}
+.band__t{font:600 13px/1.6 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--on-navy-2);max-width:26ch}
+html[lang="ar"] .band__t{letter-spacing:0;font-size:15px;text-transform:none}
+.band ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.band a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;border:1px solid var(--line-navy);transition:background-color .2s,border-color .2s,transform .2s var(--ease)}
+.band a svg{width:24px;height:24px;flex:none;opacity:.9}
+.band a:hover{background:var(--navy-2);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+@media (min-width:1024px){
+  .band{padding:88px 0 0}
+  .band .wrap{grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:center;gap:48px}
+  .band ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .band a{min-height:64px;padding:10px 16px;font-size:16px;border-color:transparent}
+  .band a + a{border-inline-start-color:var(--line-navy)}
+}
+
+/* studio: d18's about block. Text, two photographs on a ring, the figures in their own column */
+.std{display:grid;gap:40px}
+.std .hd{margin-bottom:0}
+.std h2.cap{font-size:clamp(38px,10vw,52px)}
+.pics{position:relative;height:440px}
+#studio{overflow-x:clip}
+.pics::before{content:"";position:absolute;width:240px;height:240px;top:6px;inset-inline-start:-12px;border-radius:50%;border:46px solid var(--stone-2);border-inline-end-color:transparent;transform:rotate(calc(45deg * var(--dir)))}
+.pics .ph{position:absolute;border-radius:14px}
+.pics .p1{inset-block:0;inset-inline-end:0;width:64%}
+.pics .p2{bottom:0;inset-inline-start:0;width:42%;height:52%;box-shadow:0 0 0 8px var(--bg)}
+.figs{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+.figs li{display:grid;gap:6px;align-content:start}
+.figs b{font:800 52px/.9 var(--f-display);font-variation-settings:"wdth" 70;font-stretch:70%;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+html[lang="ar"] .figs b{font-family:"Archivo",sans-serif}
+.figs b small{font-size:.42em;font-weight:700;margin-inline-start:4px;font-variation-settings:"wdth" 100}
+html[lang="ar"] .figs b small{font-family:var(--f-display)}
+.figs li > span{font-size:15px;line-height:1.45;color:var(--muted);max-width:16ch}
+@media (min-width:640px){.pics{height:520px}.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .std{grid-template-columns:minmax(0,4.2fr) minmax(0,5fr) minmax(0,1.6fr);gap:48px;align-items:center}
+  .std h2.cap{font-size:clamp(40px,3.2vw,52px)}
+  html[lang="ar"] .std h2.cap{font-size:clamp(32px,2.6vw,42px)}
+  .pics{height:600px}
+  .pics::before{width:420px;height:420px;border-width:76px;top:20px;inset-inline-start:-70px}
+  .figs{grid-template-columns:1fr;gap:36px}
+  .figs b{font-size:60px}
+}
+
+/* services: d18's portfolio heading set on two offset lines, four tall photographed cards */
+.sh{display:grid;gap:12px;margin-bottom:36px}
+.sh .l2{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
+.sh p{color:var(--muted);max-width:44ch}
+@media (min-width:1024px){.sh{grid-template-columns:1fr auto;align-items:end;margin-bottom:56px}.sh .l2{padding-inline-start:12%}.sh p{font-size:18px;max-width:36ch}}
+.grid4{display:grid;gap:28px}
+.sc{display:grid;gap:16px;color:inherit;text-decoration:none}
+.sc .ph{aspect-ratio:4/3;border-radius:14px}
+.sc .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line-strong)}
+.sc .no{font:800 15px/1 "Archivo",sans-serif;letter-spacing:.06em;color:var(--muted)}
+.arw{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);color:var(--ink);transition:background-color .2s,color .2s,border-color .2s,transform .25s var(--ease)}
+.arw svg{width:16px;height:16px}
+.sc h3{font:700 22px/1.2 var(--f-text);letter-spacing:-.01em}
+html[lang="ar"] .sc h3{font-family:var(--f-display);letter-spacing:0;line-height:1.5;font-size:20px}
+.sc p{color:var(--muted);font-size:15px;line-height:1.55;margin-top:-8px}
+.sc:hover .arw{background:var(--navy);border-color:var(--navy);color:#fff;transform:rotate(calc(-45deg * var(--dir)))}
+.sc{transition:transform .25s var(--ease)}
+.sc:hover{transform:translateY(-2px)}
+.hint,.kn-dots{display:none}
+/* phone: the four services become one row you swipe, the next card showing at the edge; dots mark the one in front */
+@media (max-width:639px){
+  .sh{margin-bottom:24px}
+  .hint{display:inline-flex;align-items:center;gap:6px;justify-self:end;font:700 14px/1 var(--f-text);color:var(--muted);white-space:nowrap}
+  .hint svg{width:18px;height:18px}
+  .grid4{grid-auto-flow:column;grid-auto-columns:80%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;
+    margin-inline:calc(-1 * var(--gut));padding:4px var(--gut) 6px;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain}
+  .grid4::-webkit-scrollbar{display:none}
+  .grid4 .sc{scroll-snap-align:start}
+  .grid4 .sc .ph{aspect-ratio:1/1}
+  .grid4 [data-ph],.grid4 [data-ph] img{transition-delay:0s!important}
+  .kn-dots{display:flex;justify-content:center;gap:6px;margin-top:20px}
+  .kn-dots i{width:8px;height:8px;border-radius:99px;background:var(--line-strong)}
+  .kn-dots i.on{width:26px;background:var(--navy)}
+  html.kn-m .kn-dots i{transition:width 500ms var(--m-smooth),background-color .25s}
+  html.kn-m .hint svg{animation:kn-nudge 1.8s var(--m-smooth) 1s 4}
+  html.kn-m .swiped .hint svg{animation:none}
+}
+@keyframes kn-nudge{0%,100%{transform:none}50%{transform:translateX(calc(5px * var(--dir)))}}
+@media (min-width:640px){.grid4{grid-template-columns:1fr 1fr;gap:40px 24px}}
+@media (min-width:1200px){.grid4{grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.sc .ph{aspect-ratio:3/4}}
+
+/* process: the heading holds its place while five ruled rows pass */
+.pr{display:grid;gap:36px}
+.pr__side .ph{aspect-ratio:4/3;border-radius:14px;margin-top:32px;display:none}
+.rows li{position:relative;display:grid;grid-template-columns:64px 1fr;gap:4px 16px;padding:24px 0}
+.rows li::before{content:"";position:absolute;inset-inline:0;top:0;height:1.5px;background:var(--ink);transform-origin:var(--o,left)}
+html[dir="rtl"] .rows li::before{--o:right}
+.rows li:last-child{border-bottom:1.5px solid var(--line-strong)}
+.rows .n{grid-row:span 2;font:800 44px/.9 "Archivo",sans-serif;font-variation-settings:"wdth" 66;font-stretch:66%;color:var(--navy);font-variant-numeric:tabular-nums}
+.rows strong{font:700 21px/1.3 var(--f-text);letter-spacing:-.01em}
+html[lang="ar"] .rows strong{font-family:var(--f-display);letter-spacing:0;font-size:19px;line-height:1.5}
+.rows p{color:var(--muted);max-width:44ch}
+@media (min-width:1024px){
+  .pr{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}
+  .pr__side{position:sticky;top:calc(var(--nav) + 40px)}
+  .pr__side .hd{margin-bottom:0}
+  .pr__side .ph{display:block}
+  .rows li{grid-template-columns:120px 1fr 1fr;align-items:start;padding:32px 0;gap:24px}
+  .rows .n{grid-row:auto;font-size:64px}
+  .rows strong{font-size:24px}
+}
+
+/* why: a navy field cut on the same slant as the band */
+.why{color:var(--on-navy);isolation:isolate;padding-top:calc(var(--padt) + 24px)!important;padding-bottom:calc(var(--padt) + 8px)!important;margin-top:var(--padb)}
+.why::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--navy);clip-path:polygon(0 0,100% 40px,100% calc(100% - 40px),0 100%)}
+html[dir="rtl"] .why::before{clip-path:polygon(0 40px,100% 0,100% 100%,0 calc(100% - 40px))}
+.why .eb{color:var(--on-navy-2)}
+.why .hd p{color:var(--on-navy-2)}
+.wy{display:grid;gap:40px}
+.pts{display:grid;gap:0;margin-top:8px}
+.pts li{display:grid;grid-template-columns:44px 1fr;gap:4px 16px;padding:20px 0;border-top:1px solid var(--line-navy)}
+.pts i{grid-row:span 2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy-2);color:#fff;font:800 15px/1 "Archivo",sans-serif;font-style:normal}
+.pts strong{font:700 19px/1.35 var(--f-text)}
+html[lang="ar"] .pts strong{font-family:var(--f-display);line-height:1.5}
+.pts p{color:var(--on-navy-2);font-size:15px}
+.wy .ph{aspect-ratio:4/5;border-radius:14px;background:var(--navy-2)}
+@media (min-width:1024px){
+  .why::before{clip-path:polygon(0 0,100% 72px,100% calc(100% - 72px),0 100%)}
+  html[dir="rtl"] .why::before{clip-path:polygon(0 72px,100% 0,100% 100%,0 calc(100% - 72px))}
+  .wy{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:80px;align-items:center}
+  .wy .ph{aspect-ratio:auto;height:100%;min-height:560px}
+}
+
+/* beyond the order: two photographed blocks, the link draws under itself */
+.dd{display:grid;gap:40px}
+.dd a{display:grid;gap:14px;align-content:start;color:inherit;text-decoration:none;transition:transform .25s var(--ease)}
+.dd a:hover{transform:translateY(-2px)}
+.dd .ph{aspect-ratio:16/10;border-radius:14px}
+.dd h3{font:800 32px/1 var(--f-display);font-variation-settings:"wdth" 72;font-stretch:72%;text-transform:uppercase;margin-top:6px}
+html[lang="ar"] .dd h3{font-variation-settings:normal;text-transform:none;font-size:24px;line-height:1.5}
+.dd p{color:var(--muted);max-width:44ch}
+.dd .lk{justify-self:start}
+@media (min-width:640px){.dd{grid-template-columns:1fr 1fr;gap:24px}}
+@media (min-width:1024px){.dd{gap:40px}.dd h3{font-size:44px}html[lang="ar"] .dd h3{font-size:30px}}
+
+/* faq */
+.fq{display:grid;gap:28px}
+.faq{border-top:1.5px solid var(--ink)}
+.faq details{border-bottom-color:var(--line-strong)}
+.faq summary{font:600 18px/1.4 var(--f-text);min-height:76px;transition:color .2s}
+html[lang="ar"] .faq summary{font-family:var(--f-display);font-weight:500;line-height:1.6}
+.faq summary:hover{color:var(--navy-3)}
+.faq summary::after{width:40px;height:40px;border:1px solid var(--line-strong);border-radius:50%;transform:none;background:linear-gradient(currentColor,currentColor) center/12px 1.5px no-repeat,linear-gradient(currentColor,currentColor) center/1.5px 12px no-repeat;transition:transform .3s var(--ease),background-color .2s,color .2s,border-color .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background-color:var(--navy);border-color:var(--navy);color:#fff}
+.faq details p{color:var(--muted)}
+@media (min-width:1024px){.fq{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:80px;align-items:start}.faq summary{font-size:20px;min-height:88px}}
+
+/* request: a paper sheet on the stone, the form at its end */
+.close{--padb:0px}
+.cl{display:grid;gap:32px;padding:32px 20px 20px;border-radius:24px;background:var(--paper);border:1px solid var(--line)}
+.cl .hd{margin-bottom:0}
+.cl .hd .lk{justify-self:start;font-size:14px;margin-top:-4px}
+.req{display:grid;gap:16px}
+.req .f{display:grid;gap:8px}
+.req label{font-size:14px;font-weight:700;letter-spacing:.02em;color:var(--ink)}
+.req input,.req select{width:100%;height:56px;border-radius:10px;border:1px solid var(--line-strong);background:#fff;padding-inline:16px;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
+.req input::placeholder{color:var(--muted)}
+.req select{padding-inline-end:44px;cursor:pointer;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%23111117' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;background-size:16px;background-position:right 16px center}
+html[dir="rtl"] .req select{background-position:left 16px center}
+.req :is(input,select):hover{border-color:var(--ink-2)}
+.req :is(input,select):focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(7,7,54,.16)}
+.req .err{display:none;font-size:14px;font-weight:600;color:var(--err)}
+.req .f.is-bad input{border-color:var(--err);box-shadow:0 0 0 4px rgba(168,32,26,.12)}
+.req .f.is-bad .err{display:block}
+.req .btn{width:100%;justify-content:space-between;font-family:inherit;margin-top:4px;min-height:58px}
+.req__note{font-size:14px;line-height:1.5;color:var(--ink);font-weight:500;padding:12px 14px;border-radius:10px;background:var(--stone-2)}
+.req__note:empty{display:none}
+@media (min-width:640px){.cl{padding:40px}.req{grid-template-columns:1fr 1fr;column-gap:16px}.req .f--wide,.req__note{grid-column:1/-1}}
+@media (min-width:1024px){.cl{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:center;padding:64px}}
+
+/* footer: navy, the brand word once more at its foot */
+.ft{background:var(--navy);color:var(--on-navy-2);padding:56px 0 0;margin-top:72px;font-size:15px;overflow:hidden}
+.ft__top{display:grid;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line-navy)}
+.ft__brand img{height:28px;width:auto;margin-bottom:14px}
+.ft__brand p{max-width:36ch}
+.ft nav{display:flex;flex-wrap:wrap;gap:4px 28px}
+.ft a{color:#fff;text-decoration:none;min-height:44px;min-width:44px;display:inline-flex;align-items:center;transition:color .2s}
+.ft a:hover{color:var(--on-navy-2)}
+.ft__bot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:16px 0 4px;font-size:14px}
+.ft .stage-f{container-type:inline-size;position:relative;height:17cqi;margin-top:24px}
+.ft .word{color:rgba(255,255,255,.07);font-size:30cqi;bottom:-6cqi}
+.ft{padding-bottom:var(--bar)}
+@media (max-width:639px){.ft{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
+@media (min-width:1024px){.ft{margin-top:128px;padding-top:80px}.ft__top{grid-template-columns:1fr auto;align-items:end}.ft__brand img{height:32px}}
+
+.actionbar{background:rgba(232,232,230,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.actionbar .btn{justify-content:space-between}
+
+::selection{background:var(--navy);color:#fff}
+input,select{caret-color:var(--navy);accent-color:var(--navy)}
+h1,h2,h3,summary{text-wrap:balance}
+p{text-wrap:pretty}
+
+/* Motion: architectural and exact. The frame opens upward, the brand word rises letter by letter out of its line,
+   the band swings level; headings rise out of their lines; one authored moment: the five rules draw across the process. */
+:root{--m-smooth:cubic-bezier(.22,1,.36,1);--m-snappy:cubic-bezier(.3,.7,.4,1);--m-io:cubic-bezier(.65,0,.35,1)}
+@keyframes kn-fade{from{opacity:0}}
+@keyframes kn-rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes kn-up{from{transform:translateY(105%)}}
+@keyframes kn-open{from{clip-path:inset(100% 0 0 0 round 16px)}to{clip-path:inset(0 0 0 0 round 16px)}}
+@keyframes kn-settle{from{transform:scale(1.12)}}
+@keyframes kn-swing{from{transform:skewY(0) scaleY(.2)}}
+html.kn-m .stage__ph{animation:kn-open 1100ms var(--m-io) 100ms both}
+html.kn-m .stage__ph img{animation:kn-settle 1800ms var(--m-smooth) 100ms both}
+html.kn-m .word:not(.word--f) > span{animation:kn-up 900ms var(--m-smooth) both;animation-delay:calc(420ms + var(--n) * 55ms)}
+html.kn-m .word--on{animation:kn-fade 500ms ease-out 1000ms both}
+html.kn-m .hero__copy > *{animation:kn-rise 800ms var(--m-smooth) both}
+html.kn-m .hero__copy > :nth-child(2){animation-delay:90ms}
+html.kn-m .hero__copy > :nth-child(3){animation-delay:180ms}
+html.kn-m .nav .wrap{animation:kn-fade 700ms ease-out 200ms both}
+html.kn-m .band::before{animation:kn-swing 900ms var(--m-smooth) 700ms both}
+html.kn-m .band .wrap{animation:kn-fade 700ms ease-out 1000ms both}
+
+html.kn-m [data-io] .ln > span{transition:transform 900ms var(--m-smooth);transition-delay:calc(var(--n,0) * 100ms)}
+html.kn-m [data-io]:not(.is-in) .ln > span{transform:translateY(105%)}
+/* photographs open upward inside their frames as they arrive */
+/* the clip sits on the img, never on the observed frame: a frame clipped to nothing never intersects */
+html.kn-m [data-ph] img{clip-path:inset(0 0 0 0);transition:clip-path 800ms var(--m-io),transform 1200ms var(--m-smooth);transition-delay:calc(var(--i,0) * 80ms)}
+html.kn-m [data-ph]:not(.is-in) img{clip-path:inset(100% 0 0 0);transform:scale(1.12)}
+html.kn-m [data-ph].is-done img{transition:transform .6s var(--ease)}
+/* the moment: each rule draws across, then its number and words settle */
+html.kn-m .rows li::before{transition:transform 900ms var(--m-io);transition-delay:calc(var(--i) * 160ms)}
+html.kn-m .rows:not(.is-in) li::before{transform:scaleX(0)}
+html.kn-m .rows li > *{transition:opacity 700ms var(--m-smooth),transform 700ms var(--m-smooth);transition-delay:calc(var(--i) * 160ms + 280ms)}
+html.kn-m .rows:not(.is-in) li > *{opacity:0;transform:translateY(14px)}
+html.kn-m .sc:active,html.kn-m .dd a:active,html.kn-m .band a:active{transform:scale(.985);transition:transform 160ms var(--m-snappy)}
+@supports (interpolate-size:allow-keywords){
+  html.kn-m{interpolate-size:allow-keywords}
+  html.kn-m .faq details::details-content{block-size:0;overflow:clip;transition:block-size 380ms var(--m-smooth),content-visibility 380ms allow-discrete}
+  html.kn-m .faq details[open]::details-content{block-size:auto}
+}
+html.kn-m{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+<!-- Template 7 · Studio (reference d18). Kind: service. Main action: Start a request (the close takes it).
+     d18's order: the object hero with the giant word, the slanted band, the studio block with its figures,
+     the services as a portfolio, then the process, why us, patterns and providers, questions and the request.
+     Photos: the client's own (assets/ and assets/t7/). Type: Archivo (condensed) with Noto Kufi Arabic and Noto Sans Arabic. -->
+<header class="nav">
+  <div class="wrap">
+    <a class="skip-link" href="#top">Skip to content</a>
+    <a class="nav__logo" href="#top" aria-label="Knitwork: home"><img src="assets/knitwork-white-400.png" alt="Knitwork" width="400" height="80"></a>
+    <nav class="nav__links" aria-label="Main menu">
+      <a href="#services">Services</a><a href="#studio">Studio</a><a href="#steps">Process</a><a href="#more">Patterns</a>
+    </nav>
+    <div class="nav__end">
+      <button class="lang" type="button" data-lang-switch aria-label="Switch to Arabic"><span class="lang__opt" data-for="ar" lang="ar"><img class="flag" src="assets/flags/sa.svg" alt="" width="20" height="20"><span class="lang__t">عربي</span></span><span class="lang__opt" data-for="en" lang="en"><img class="flag" src="assets/flags/us.svg" alt="" width="20" height="20"><span class="lang__t">English</span></span></button>
+      <div class="nav__cta"><a class="btn btn--primary" href="#start">Start a request <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+    </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
+  </div>
+</header>
+<div class="sheet" id="sheet">
+  <a href="#services">Services</a><a href="#studio">Studio</a><a href="#steps">Process</a><a href="#more">Patterns</a><a href="#faq">FAQ</a>
+  <a class="btn btn--primary" href="#start">Start a request</a>
+</div>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h1">
+    <div class="wrap hx">
+      <div class="hero__copy">
+        <h1 id="h1">Your clothing, made by one accountable team.</h1>
+        <p class="lead">Share a concept or a finished tech pack. You receive a written quote, and we manage every stage through to delivery.</p>
+        <div class="btn-row"><a class="btn btn--primary" href="#start" data-same-action>Start a request <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+      </div>
+      <div class="stage" data-word-stage>
+        <div class="stage__ph"><img src="assets/t7/tee.webp" srcset="assets/t7/tee-800.webp 800w, assets/t7/tee.webp 1200w" sizes="(max-width:639px) 1200px, (min-width:1024px) 60vw, 100vw" alt="Cream T-shirt on a dress form beside folded knitwear" width="1200" height="896" fetchpriority="high"></div>
+        <div class="word" aria-hidden="true"><span style="--n:0">K</span><span style="--n:1">N</span><span style="--n:2">I</span><span style="--n:3">T</span><span style="--n:4">W</span><span style="--n:5">O</span><span style="--n:6">R</span><span style="--n:7">K</span></div>
+        <div class="word word--on" aria-hidden="true"><span style="--n:0">K</span><span style="--n:1">N</span><span style="--n:2">I</span><span style="--n:3">T</span><span style="--n:4">W</span><span style="--n:5">O</span><span style="--n:6">R</span><span style="--n:7">K</span></div>
+      </div>
+    </div>
+    <div class="band">
+      <div class="wrap">
+        <p class="band__t">Four services, one request</p>
+        <ul>
+          <li><a href="#start" data-svc="0"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5 4 20z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>Design & development</a></li>
+          <li><a href="#start" data-svc="1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M6 8c4 1 8 5 9 11M9 4.6c3 3 5 8 4 15M18.5 7c-4 0-8 2-11 6" stroke="currentColor" stroke-width="1.3"/></svg>Materials & trims</a></li>
+          <li><a href="#start" data-svc="2"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20h18M5 20V9l5 3V9l5 3V5h4v15" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Manufacturing</a></li>
+          <li><a href="#start" data-svc="3"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Ready-made garments</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="studio" aria-labelledby="studio-h">
+    <div class="wrap std">
+      <div class="hd" data-io>
+        <span class="eb">The studio</span>
+        <h2 id="studio-h" class="cap"><span class="ln" style="--n:0"><span>From the first idea</span></span><span class="ln" style="--n:1"><span>to the finished order.</span></span></h2>
+        <p>Knitwork brings design, materials, production and ready-made supply into a single workflow, so every decision, file and quote stays in one place.</p>
+        <a class="lk" href="#steps">See how we work <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="pics">
+        <div class="ph p1" data-ph data-io><img src="assets/t7/atelier.webp" srcset="assets/t7/atelier-800.webp 800w, assets/t7/atelier.webp 1376w" sizes="(min-width:1024px) 26vw, 64vw" alt="Clothing studio with garment rails and a cutting table" loading="lazy" width="1376" height="768" style="object-position:62% 50%"></div>
+        <div class="ph p2" data-ph data-io style="--i:2"><img src="assets/t7/founder-800.webp" alt="Designer standing in a clothing studio" loading="lazy" width="800" height="800" style="object-position:78% 40%"></div>
+      </div>
+      <ul class="figs" data-io>
+        <li><b><span class="kn-num" data-to="4">4</span></b><span>services in one workflow</span></li>
+        <li><b><span class="kn-num" data-to="50">50</span><small>%</small></b><span>deposit for custom work</span></li>
+        <li><b><span class="kn-num" data-to="5">5</span><small>days</small></b><span>to revise a pattern</span></li>
+        <li><b><span class="kn-num" data-to="24">24</span><small>hours</small></b><span>to revise a tech pack</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <div class="sh" data-io>
+        <h2 id="services-h" class="cap"><span class="ln" style="--n:0"><span>Explore our</span></span><span class="ln l2" style="--n:1"><span>four services.</span></span></h2>
+        <p>Choose a service to begin your request. You can start with design or move straight to production.</p>
+        <span class="hint" aria-hidden="true">Swipe <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="grid4">
+        <a class="sc" href="#start" data-svc="0"><div class="ph" data-ph data-io><img src="assets/studio-800.webp" alt="Pattern drawing, fabrics and scissors on a table" loading="lazy" width="800" height="533" style="object-position:40% 50%"></div><div class="row"><span class="no">01</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Design & development</h3><p>Concept, pattern and tech pack, prepared and ready for production.</p></a>
+        <a class="sc" href="#start" data-svc="1"><div class="ph" data-ph data-io style="--i:1"><img src="assets/t7/swatches-800.webp" alt="Fabric swatches, threads and buttons on a table" loading="lazy" width="800" height="597" style="object-position:50% 50%"></div><div class="row"><span class="no">02</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Materials & trims</h3><p>Fabrics, yarns and trims sourced to the specification you set.</p></a>
+        <a class="sc" href="#start" data-svc="2"><div class="ph" data-ph data-io style="--i:2"><img src="assets/t7/floor-800.webp" alt="Seamstress sewing a burgundy garment in a workshop" loading="lazy" width="800" height="597" style="object-position:55% 50%"></div><div class="row"><span class="no">03</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Manufacturing</h3><p>A sample first, then the full run, with quantities agreed in a consultation.</p></a>
+        <a class="sc" href="#start" data-svc="3"><div class="ph" data-ph data-io style="--i:3"><img src="assets/t7/shirt-800.webp" alt="White shirt and grey trousers on hangers" loading="lazy" width="800" height="597" style="object-position:35% 50%"></div><div class="row"><span class="no">04</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Ready-made garments</h3><p>Finished styles available to supply, without a development stage.</p></a>
+      </div>
+      <div class="kn-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-h">
+    <div class="wrap pr">
+      <div class="pr__side">
+        <div class="hd" data-io>
+          <h2 id="steps-h" class="cap"><span class="ln" style="--n:0"><span>Five stages,</span></span><span class="ln" style="--n:1"><span>each one on record.</span></span></h2>
+          <p>Every stage is tracked in your account, from the first request to final approval.</p>
+        </div>
+        <div class="ph" data-ph data-io><img src="assets/development-800.webp" alt="Technical drawing of a shirt with measurements" loading="lazy" width="800" height="533"></div>
+      </div>
+      <ol class="rows" data-io>
+        <li style="--i:0"><span class="n">01</span><strong>Request</strong><p>Choose a service and attach references, images or measurements.</p></li>
+        <li style="--i:1"><span class="n">02</span><strong>Quotation</strong><p>A written scope, cost and timeline to approve before work starts.</p></li>
+        <li style="--i:2"><span class="n">03</span><strong>Production</strong><p>Work begins, and progress updates appear in your account.</p></li>
+        <li style="--i:3"><span class="n">04</span><strong>Quality check</strong><p>Each order is reviewed before dispatch.</p></li>
+        <li style="--i:4"><span class="n">05</span><strong>Delivery</strong><p>Receive your order, with revisions available within the agreed period.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="why" id="why" aria-labelledby="why-h">
+    <div class="wrap wy">
+      <div>
+        <div class="hd" data-io>
+          <h2 id="why-h" class="cap"><span class="ln" style="--n:0"><span>One team answers</span></span><span class="ln" style="--n:1"><span>for the entire order.</span></span></h2>
+          <p>You deal with one team instead of several suppliers, and everything you need is kept in your account.</p>
+        </div>
+        <ul class="pts">
+          <li><i>01</i><strong>One contact</strong><p>A single point of contact handles every question.</p></li>
+          <li><i>02</i><strong>One account</strong><p>Quotes, files and notes are kept together in your account.</p></li>
+          <li><i>03</i><strong>Your choice of consultation</strong><p>Online or in person, with the fee shown before you book.</p></li>
+        </ul>
+      </div>
+      <div class="ph" data-ph data-io><img src="assets/hero.webp" srcset="assets/hero-800.webp 800w, assets/hero.webp 1536w" sizes="(min-width:1024px) 40vw, 100vw" alt="Shirt on a mannequin in a design studio" loading="lazy" width="1536" height="1024" style="object-position:58% 30%"></div>
+    </div>
+  </section>
+
+  <section id="more" aria-labelledby="more-h">
+    <div class="wrap">
+      <div class="hd" data-io>
+        <h2 id="more-h" class="cap"><span class="ln" style="--n:0"><span>Patterns to buy,</span></span><span class="ln" style="--n:1"><span>partners to join.</span></span></h2>
+      </div>
+      <div class="dd">
+        <!-- stand-in addresses: replace with the portal's pattern library and provider sign-up pages -->
+        <a href="mailto:hello@knitwork.example?subject=Pattern%20library"><div class="ph" data-ph data-io><img src="assets/sourcing.webp" srcset="assets/sourcing-800.webp 800w, assets/sourcing.webp 1536w" sizes="(min-width:640px) 50vw, 100vw" alt="Knit fabrics, yarns and buttons" loading="lazy" width="1536" height="1024" style="object-position:40% 50%"></div><h3>Pattern library</h3><p>Review ready-made patterns in detail, then purchase and download them from your account.</p><span class="lk">Open the library <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+        <a href="mailto:providers@knitwork.example?subject=Join%20as%20a%20provider" id="providers"><div class="ph" data-ph data-io style="--i:1"><img src="assets/manufacturing.webp" srcset="assets/manufacturing-800.webp 800w, assets/manufacturing.webp 1536w" sizes="(min-width:640px) 50vw, 100vw" alt="Industrial sewing machine and a shirt in a garment workshop" loading="lazy" width="1536" height="1024"></div><h3>Join as a provider</h3><p>Designers, workshops and suppliers register their specialties and manage assignments in their own workspace.</p><span class="lk">Apply to join <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap fq">
+      <div class="hd" data-io><h2 id="faq-h" class="cap"><span class="ln" style="--n:0"><span>Questions,</span></span><span class="ln" style="--n:1"><span>answered.</span></span></h2></div>
+      <div class="faq">
+        <details><summary>Can I start with only an idea?</summary><p>Yes. Choose the closest service, describe the idea and attach any references. We reply with the scope, cost and timeline.</p></details>
+        <details><summary>Do I need a design order before manufacturing?</summary><p>No. Manufacturing and materials supply start with a consultation to confirm the details.</p></details>
+        <details><summary>How much is the deposit?</summary><p>Custom services require a 50% deposit, shown in your quote before you approve it.</p></details>
+        <details><summary>Custom or ready-made pattern: what is the difference?</summary><p>A custom pattern is made to your specification through the quote and production process. A ready-made pattern can be reviewed in the library before you buy it.</p></details>
+        <details><summary>Are consultations paid?</summary><p>Consultations run online or in person, and any fee is displayed before you book.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="close" id="start" aria-labelledby="start-h">
+    <div class="wrap">
+      <div class="cl">
+        <div class="hd" data-io>
+          <h2 id="start-h" class="cap"><span class="ln" style="--n:0"><span>Tell us what</span></span><span class="ln" style="--n:1"><span>you need made.</span></span></h2>
+          <p>Three fields are enough. Our team replies with the scope and cost.</p>
+          <a class="lk" href="mailto:hello@knitwork.example?subject=Consultation">Would you rather talk first? Book a consultation <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <form class="req" id="request" action="mailto:orders@knitwork.example" method="post" enctype="text/plain" aria-label="Start a request" novalidate>
+          <div class="f"><label for="f-service">Service</label><select id="f-service" name="service"><option>Design & development</option><option>Materials & trims</option><option>Manufacturing</option><option>Ready-made garments</option></select></div>
+          <div class="f"><label for="f-qty">Quantity</label><select id="f-qty" name="qty"><option>One sample</option><option>Under 100 pieces</option><option>100 to 500 pieces</option><option>Over 500 pieces</option></select></div>
+          <div class="f f--wide"><label for="f-product">Product</label><input id="f-product" name="product" type="text" placeholder="e.g. linen shirts, knitwear, uniforms" autocomplete="off" required aria-describedby="f-product-err"><span class="err" id="f-product-err">Enter the product, for example knitwear.</span></div>
+          <button class="btn btn--primary f--wide" type="submit" data-same-action>Send request <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
+          <p class="req__note" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__top">
+      <div class="ft__brand"><img src="assets/knitwork-white-400.png" alt="Knitwork" width="400" height="80" loading="lazy"><p>Clothing design, sourcing and manufacturing, managed by one team.</p></div>
+      <nav aria-label="Site links"><a href="#services">Services</a><a href="#steps">Process</a><a href="#providers">Providers</a><a href="#faq">FAQ</a></nav>
+    </div>
+    <div class="ft__bot"><span>© 2026 Knitwork</span><a href="#start">Start a request</a></div>
+    <div class="stage-f" data-word-stage><div class="word word--f" aria-hidden="true"><span>K</span><span>N</span><span>I</span><span>T</span><span>W</span><span>O</span><span>R</span><span>K</span></div></div>
+  </div>
+</footer>
+
+<nav class="actionbar" aria-label="Quick action"><a class="btn btn--primary" href="#start">Start a request <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></nav>
+<script>
+/* Arabic version: every English text node and label has its Arabic in this dictionary */
+(function(){
+  var h=document.documentElement,ar=h.lang==='ar',AR={
+"Knitwork Studio: clothing design, sourcing and manufacturing":"Knitwork Studio: تصميم الملابس وتوريد خاماتها وتصنيعها",
+"Knitwork designs, sources and manufactures clothing to your specification, with one team accountable from the first sketch to delivery.":"تصمم Knitwork الملابس وتوفّر خاماتها وتصنّعها وفق مواصفاتك، مع فريق واحد مسؤول من أول رسم حتى التسليم.",
+"Skip to content":"انتقل إلى المحتوى",
+"Knitwork: home":"Knitwork: الصفحة الرئيسية",
+"Main menu":"القائمة الرئيسية",
+"Open menu":"فتح القائمة",
+"Switch to Arabic":"Switch to English",
+"Services":"الخدمات",
+"Studio":"الاستوديو",
+"Process":"المراحل",
+"Patterns":"الباترونات",
+"FAQ":"الأسئلة الشائعة",
+"Start a request":"ابدأ طلبك",
+"Your clothing, made by one accountable team.":"ملابسك، يصنعها فريق واحد مسؤول.",
+"Share a concept or a finished tech pack. You receive a written quote, and we manage every stage through to delivery.":"شاركنا فكرتك أو ملفك الفني الجاهز، وستتلقى عرض سعر مكتوباً، ثم نتولى إدارة جميع المراحل حتى التسليم.",
+"Cream T-shirt on a dress form beside folded knitwear":"تيشيرت بلون كريمي على مانيكان بجوار قطع تريكو مطوية",
+"Four services, one request":"أربع خدمات، وطلب واحد",
+"Design & development":"التصميم والتطوير",
+"Materials & trims":"الخامات والمستلزمات",
+"Manufacturing":"التصنيع",
+"Ready-made garments":"الملابس الجاهزة",
+"The studio":"الاستوديو",
+"From the first idea":"من الفكرة الأولى",
+"to the finished order.":"حتى الطلب النهائي.",
+"Knitwork brings design, materials, production and ready-made supply into a single workflow, so every decision, file and quote stays in one place.":"تجمع Knitwork التصميم والخامات والإنتاج والتوريد الجاهز في مسار عمل واحد، لتبقى جميع القرارات والملفات وعروض الأسعار في مكان واحد.",
+"See how we work":"تعرّف على آلية عملنا",
+"Clothing studio with garment rails and a cutting table":"استوديو ملابس به رفوف ملابس وطاولة قص",
+"Designer standing in a clothing studio":"مصممة تقف في استوديو ملابس",
+"services in one workflow":"خدمات في مسار عمل واحد",
+"deposit for custom work":"دفعة مقدمة للأعمال المخصصة",
+"days":"أيام",
+"to revise a pattern":"لتعديل الباترون",
+"hours":"ساعة",
+"to revise a tech pack":"لتعديل الملف الفني",
+"Explore our":"تعرّف على",
+"four services.":"خدماتنا الأربع.",
+"Swipe":"اسحب",
+"Choose a service to begin your request. You can start with design or move straight to production.":"اختر خدمة لبدء طلبك، ويمكنك البدء بالتصميم أو الانتقال مباشرة إلى الإنتاج.",
+"Pattern drawing, fabrics and scissors on a table":"باترون مرسوم وأقمشة ومقص على طاولة",
+"Concept, pattern and tech pack, prepared and ready for production.":"الفكرة والباترون والملف الفني، مُعدّة وجاهزة للإنتاج.",
+"Fabric swatches, threads and buttons on a table":"عينات أقمشة وخيوط وأزرار على طاولة",
+"Fabrics, yarns and trims sourced to the specification you set.":"أقمشة وخيوط ومستلزمات نوفّرها وفق المواصفات التي تحددها.",
+"Seamstress sewing a burgundy garment in a workshop":"خيّاطة تحيك قطعة نبيتية في ورشة",
+"A sample first, then the full run, with quantities agreed in a consultation.":"عينة أولاً ثم الإنتاج الكامل، مع الاتفاق على الكميات في جلسة استشارية.",
+"White shirt and grey trousers on hangers":"قميص أبيض وبنطلون رمادي على علّاقات",
+"Finished styles available to supply, without a development stage.":"موديلات جاهزة للتوريد، دون الحاجة إلى مرحلة تطوير.",
+"Five stages,":"خمس مراحل،",
+"each one on record.":"كلٌّ منها موثّق.",
+"Every stage is tracked in your account, from the first request to final approval.":"تُتابَع كل مرحلة من خلال حسابك، من الطلب الأول حتى الاعتماد النهائي.",
+"Technical drawing of a shirt with measurements":"رسم فني لقميص بالمقاسات",
+"Request":"الطلب",
+"Choose a service and attach references, images or measurements.":"اختر الخدمة وأرفق المراجع أو الصور أو المقاسات.",
+"Quotation":"عرض السعر",
+"A written scope, cost and timeline to approve before work starts.":"نطاق وتكلفة وجدول زمني مكتوب تعتمده قبل بدء العمل.",
+"Production":"الإنتاج",
+"Work begins, and progress updates appear in your account.":"يبدأ العمل، وتظهر تحديثات التقدم في حسابك.",
+"Quality check":"فحص الجودة",
+"Each order is reviewed before dispatch.":"يُراجَع كل طلب قبل الشحن.",
+"Delivery":"التسليم",
+"Receive your order, with revisions available within the agreed period.":"استلم طلبك، مع إمكانية طلب التعديلات خلال المدة المتفق عليها.",
+"One team answers":"فريق واحد مسؤول",
+"for the entire order.":"عن الطلب بأكمله.",
+"You deal with one team instead of several suppliers, and everything you need is kept in your account.":"تتعامل مع فريق واحد بدلاً من عدة موردين، وكل ما تحتاجه محفوظ في حسابك.",
+"One contact":"جهة تواصل واحدة",
+"A single point of contact handles every question.":"جهة تواصل واحدة تتولى جميع استفساراتك.",
+"One account":"حساب واحد",
+"Quotes, files and notes are kept together in your account.":"عروض الأسعار والملفات والملاحظات محفوظة معاً في حسابك.",
+"Your choice of consultation":"استشارة بالطريقة التي تناسبك",
+"Online or in person, with the fee shown before you book.":"عن بُعد أو حضورياً، مع عرض الرسوم قبل الحجز.",
+"Shirt on a mannequin in a design studio":"قميص على مانيكان في استوديو تصميم",
+"Patterns to buy,":"باترونات للشراء،",
+"partners to join.":"وشبكة للانضمام.",
+"Knit fabrics, yarns and buttons":"أقمشة تريكو وخيوط وأزرار",
+"Pattern library":"مكتبة الباترونات",
+"Review ready-made patterns in detail, then purchase and download them from your account.":"راجع تفاصيل الباترونات الجاهزة، ثم اشترِها وحمّلها من حسابك.",
+"Open the library":"افتح المكتبة",
+"Industrial sewing machine and a shirt in a garment workshop":"ماكينة خياطة صناعية وقميص في ورشة ملابس",
+"Join as a provider":"انضم كمقدّم خدمة",
+"Designers, workshops and suppliers register their specialties and manage assignments in their own workspace.":"يسجّل المصممون والورش والموردون تخصصاتهم ويديرون المهام المسندة إليهم في مساحة عمل خاصة بهم.",
+"Apply to join":"قدّم طلب الانضمام",
+"Questions,":"أسئلة",
+"answered.":"وإجاباتها.",
+"Can I start with only an idea?":"هل يمكنني البدء بفكرة فقط؟",
+"Yes. Choose the closest service, describe the idea and attach any references. We reply with the scope, cost and timeline.":"نعم. اختر الخدمة الأقرب، وصِف الفكرة وأرفق أي مراجع، وسنرد عليك بالنطاق والتكلفة والجدول الزمني.",
+"Do I need a design order before manufacturing?":"هل أحتاج إلى طلب تصميم قبل التصنيع؟",
+"No. Manufacturing and materials supply start with a consultation to confirm the details.":"لا. يبدأ التصنيع وتوريد الخامات بجلسة استشارية لتأكيد التفاصيل.",
+"How much is the deposit?":"كم تبلغ الدفعة المقدمة؟",
+"Custom services require a 50% deposit, shown in your quote before you approve it.":"تتطلب الخدمات المخصصة دفعة مقدمة بنسبة 50%، تظهر في عرض السعر قبل اعتمادك له.",
+"Custom or ready-made pattern: what is the difference?":"ما الفرق بين الباترون المخصص والباترون الجاهز؟",
+"A custom pattern is made to your specification through the quote and production process. A ready-made pattern can be reviewed in the library before you buy it.":"يُصنع الباترون المخصص وفق مواصفاتك عبر مرحلتي عرض السعر والإنتاج، بينما يمكنك مراجعة الباترون الجاهز في المكتبة قبل شرائه.",
+"Are consultations paid?":"هل الاستشارات مدفوعة؟",
+"Consultations run online or in person, and any fee is displayed before you book.":"تُعقد الاستشارات عن بُعد أو حضورياً، وتُعرض أي رسوم قبل الحجز.",
+"Tell us what":"أخبرنا بما",
+"you need made.":"تحتاج إلى تصنيعه.",
+"Three fields are enough. Our team replies with the scope and cost.":"ثلاثة حقول تكفي، وسيرد فريقنا بالنطاق والتكلفة.",
+"Would you rather talk first? Book a consultation":"تفضّل الحديث أولاً؟ احجز استشارة",
+"Service":"الخدمة",
+"Quantity":"الكمية",
+"One sample":"عينة واحدة",
+"Under 100 pieces":"أقل من 100 قطعة",
+"100 to 500 pieces":"من 100 إلى 500 قطعة",
+"Over 500 pieces":"أكثر من 500 قطعة",
+"Product":"المنتج",
+"e.g. linen shirts, knitwear, uniforms":"مثال: قمصان كتان، تريكو، زي موحد",
+"Enter the product, for example knitwear.":"يرجى إدخال المنتج، مثل: تريكو.",
+"Send request":"أرسل الطلب",
+"Clothing design, sourcing and manufacturing, managed by one team.":"تصميم الملابس وتوريد خاماتها وتصنيعها، بإدارة فريق واحد.",
+"Site links":"روابط الموقع",
+"Providers":"مقدمو الخدمات",
+"Quick action":"إجراء سريع"};
+  var sw=document.querySelector('[data-lang-switch]');
+  if(ar){
+    var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null),n,list=[];
+    while(n=w.nextNode())list.push(n);
+    list.forEach(function(t){var k=t.nodeValue.trim();if(k&&AR[k])t.nodeValue=t.nodeValue.replace(k,AR[k])});
+    document.querySelectorAll('[alt],[placeholder],[aria-label],[title]').forEach(function(e){
+      ['alt','placeholder','aria-label','title'].forEach(function(a){var k=e.getAttribute(a);if(k&&AR[k])e.setAttribute(a,AR[k])})});
+    document.title=AR[document.title]||document.title;
+    var md=document.querySelector('meta[name=description]');if(md&&AR[md.content])md.content=AR[md.content];
+  }
+  sw.addEventListener('click',function(){
+    var to=ar?'en':'ar';try{localStorage.setItem('kn-lang',to)}catch(e){}
+    var u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');location.replace(u.pathname+u.search+u.hash)}else location.reload();
+  });
+})();
+</script>
+<script src="assets/base.js"></script>
+<script>
+(function(){
+  var h=document.documentElement,n=document.querySelector('.nav'),sheet=document.querySelector('.sheet'),last=scrollY;
+  /* nav: frosted once you scroll; steps away going down past the first screen, returns going up */
+  function f(){
+    var y=scrollY,open=!!(sheet&&sheet.classList.contains('is-open'));
+    n.classList.toggle('is-scrolled',y>24||open);
+    if(!h.classList.contains('kn-m'))return;
+    if(open||y<innerHeight*.6||n.contains(document.activeElement))n.classList.remove('is-hidden');
+    else if(y>last+6&&y-last<innerHeight*.8&&performance.now()>2000)n.classList.add('is-hidden');
+    else if(y<last-6)n.classList.remove('is-hidden');
+    last=y;
+  }
+  addEventListener('scroll',f,{passive:true});
+  document.querySelector('.nav__toggle').addEventListener('click',function(){setTimeout(f,0)});
+  f();
+
+  /* the brand word: sized to fill its stage exactly, and drawn in white wherever it crosses the photograph */
+  function fit(){
+    document.querySelectorAll('[data-word-stage]').forEach(function(st){
+      var words=st.querySelectorAll('.word'),ph=st.querySelector('.stage__ph');if(!words.length)return;
+      var W=st.clientWidth,probe=[].filter.call(words,function(w){return w.offsetParent})[0]||words[0];
+      probe.style.justifyContent='flex-start';var fs=parseFloat(getComputedStyle(probe).fontSize),nat=0;
+      probe.querySelectorAll('span').forEach(function(s){nat+=s.getBoundingClientRect().width});
+      probe.style.justifyContent='';
+      if(nat>0){var size=fs*W/nat*.985+'px';words.forEach(function(w){w.style.fontSize=size})}
+      if(!ph)return;
+      var on=st.querySelector('.word--on');if(!on)return;
+      var a=on.getBoundingClientRect(),b=ph.getBoundingClientRect();
+      var t=Math.max(0,b.top-a.top),r=Math.max(0,a.right-b.right),btm=Math.max(0,a.bottom-b.bottom),l=Math.max(0,b.left-a.left);
+      var rad=parseFloat(getComputedStyle(ph).borderBottomLeftRadius)||0;
+      on.style.clipPath='inset('+t+'px '+r+'px '+btm+'px '+l+'px round '+rad+'px)';
+    });
+  }
+  fit();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);
+  addEventListener('resize',fit);addEventListener('load',fit);
+
+  /* the services row on a phone: the dot of the card in front widens; the hint rests after the first swipe */
+  var sw=document.querySelector('#services .grid4'),dots=[].slice.call(document.querySelectorAll('#services .kn-dots i'));
+  if(sw&&dots.length){
+    var dd=function(){var c=sw.children[0];if(!c)return;var w=c.getBoundingClientRect().width+(parseFloat(getComputedStyle(sw).columnGap)||14),
+      i=Math.min(dots.length-1,Math.round(Math.abs(sw.scrollLeft)/w));
+      dots.forEach(function(x,k){x.classList.toggle('on',k===i)});
+      if(Math.abs(sw.scrollLeft)>8)document.getElementById('services').classList.add('swiped')};
+    sw.addEventListener('scroll',dd,{passive:true});dd();
+  }
+
+  /* the desktop menu marks the section you are reading */
+  var links=[].slice.call(document.querySelectorAll('.nav__links a'));
+  if('IntersectionObserver' in window){
+    var spy=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      links.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
+    })},{rootMargin:'-45% 0px -50% 0px'});
+    ['studio','services','steps','why','more','faq','start','top'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s)});
+  }
+
+  /* request: a service link carries its choice into the form; the product is the one thing the team needs */
+  var form=document.getElementById('request'),prod=form.querySelector('#f-product'),fld=prod.closest('.f'),note=form.querySelector('.req__note'),sel=form.querySelector('#f-service');
+  document.querySelectorAll('[data-svc]').forEach(function(a){a.addEventListener('click',function(){sel.selectedIndex=+a.dataset.svc;setTimeout(function(){prod.focus({preventScroll:true})},h.classList.contains('kn-m')?500:0)})});
+  var bad=function(on){fld.classList.toggle('is-bad',on);prod.setAttribute('aria-invalid',on?'true':'false')};
+  prod.addEventListener('input',function(){if(prod.value.trim())bad(false)});
+  form.addEventListener('submit',function(e){
+    if(!prod.value.trim()){e.preventDefault();bad(true);note.textContent='';prod.focus();return}
+    bad(false);
+    note.textContent=h.lang==='ar'?'سيُفتح تطبيق البريد الإلكتروني وبه تفاصيل الطلب. يرجى إرساله من هناك ليصل إلى فريقنا.':'Your email application will open with the request completed. Please send it from there to reach our team.';
+  });
+
+  if(!h.classList.contains('kn-m'))return;
+  try{
+    var count=function(el){
+      el.querySelectorAll('.kn-num').forEach(function(x){
+        var to=+x.dataset.to,t0=performance.now(),dur=1100;
+        (function step(t){var p=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-p,3);x.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(step)})(t0);
+      });
+    };
+    var els=[].slice.call(document.querySelectorAll('[data-io]'));
+    if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('is-in')});return}
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;var t=e.target;t.classList.add('is-in');io.unobserve(t);
+      if(t.querySelector('.kn-num'))count(t);
+      setTimeout(function(){t.classList.add('is-done')},1800);
+    })},{threshold:.08,rootMargin:'0px 0px -4% 0px'});
+    els.forEach(function(e){io.observe(e)});
+    /* a photo hidden by its reveal never counts as on screen for the browser's own lazy loading, so it would only start
+       downloading once the wipe was under way. Start each download well before the photo reaches the screen instead. */
+    var pre=new IntersectionObserver(function(es){es.forEach(function(e){
+      if(!e.isIntersecting)return;pre.unobserve(e.target);
+      e.target.querySelectorAll('img[loading="lazy"]').forEach(function(i){i.loading='eager'});
+    })},{rootMargin:'1000px 0px 1000px 0px'});
+    document.querySelectorAll('[data-ph]').forEach(function(e){pre.observe(e)});
+  }catch(err){h.classList.remove('kn-m')}
+})();
+</script>
+</body>
+</html>
