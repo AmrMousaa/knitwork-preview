@@ -7,17 +7,18 @@
 <script>(function(h){var l;try{l=(location.search.match(/[?&]lang=(ar|en)/)||[])[1]||localStorage.getItem('kn-lang')}catch(e){}if(l==='ar'){h.lang='ar';h.dir='rtl'}})(document.documentElement)</script>
 <script>(function(h){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;if(navigator.webdriver&&!/[?&]motion/.test(location.search))return;h.classList.add('kn-m')})(document.documentElement)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Knitwork Studio: clothing design, sourcing and manufacturing</title>
+<title>Knitwork eg: one network for clothing design, sourcing and manufacturing</title>
 <meta name="description" content="Knitwork designs, sources and manufactures clothing to your specification, with one team accountable from the first sketch to delivery.">
 <meta name="theme-color" content="#070736">
-<meta property="og:title" content="Knitwork Studio: clothing design, sourcing and manufacturing">
-<meta property="og:description" content="One team accountable from the first sketch to delivery.">
+<meta property="og:title" content="Knitwork eg: One Network, Endless Possibilities">
+<meta property="og:description" content="Businesses, manufacturers, suppliers and industry specialists in one clothing network.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/t7/tee.webp">
 <link rel="icon" href="assets/knitwork-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..800&family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins&text=eg&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/base.css">
 <style>
 /* Template 7 · Studio. Built on reference d18: a light stone page, one photographed object with a giant two-tone word
@@ -74,23 +75,26 @@ html[dir="rtl"] .lk{background-position:100% 100%}
 .nav .wrap{gap:12px}
 .nav__logo{background:var(--navy);border-radius:10px;padding:0 14px;height:44px;transition:background-color .2s,transform .2s var(--ease)}
 .nav__logo:hover{background:var(--navy-2);transform:translateY(-1px)}
-.nav__logo img{height:19px}
+.nav__logo{color:#fff}
+.nav__logo .logo,.ft__logo .logo{display:block;height:21px;width:auto;aspect-ratio:993/216}
 .nav__links a{font-size:15px;font-weight:500;color:var(--ink-2)}
 .nav__links a:hover,.nav__links a[aria-current]{color:var(--ink)}
 .nav__links a[aria-current]{background-size:100% 1.5px}
 .nav__end{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
 .nav__toggle{border-color:var(--line-strong)}
-.lang{height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;padding-inline:10px 14px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:600 14px/1 var(--f-text);cursor:pointer;transition:background-color .2s,border-color .2s}
+.lang{height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding-inline:14px;border-radius:999px;border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:600 14px/1 var(--f-text);cursor:pointer;transition:background-color .2s,border-color .2s}
 .lang:hover{border-color:var(--ink);background:var(--paper)}
-.lang__opt{display:inline-flex;align-items:center;gap:8px}
-.flag{width:20px;height:20px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 1px var(--line-strong)}
-html[lang="en"] .lang [data-for="en"],html[lang="ar"] .lang [data-for="ar"]{display:none}
+.lang__o{color:var(--muted);font-weight:500;transition:color .2s}
+.lang__o[lang="ar"]{font-family:var(--f-display);font-size:14px}
+html[lang="en"] .lang [data-l="en"],html[lang="ar"] .lang [data-l="ar"]{color:var(--navy);font-weight:800}
+.lang:hover .lang__o{color:var(--ink)}
+.lang__sep{width:1px;height:14px;background:var(--line-strong)}
 .nav__cta{display:none}
 .nav__cta .btn{min-height:44px;font-size:15px;padding-inline:18px 5px;gap:12px}
 .nav__cta .disc{width:34px;height:34px}
-@media (max-width:639px){.lang{padding:0;width:44px}.lang__t{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.nav__toggle{margin-inline-start:0!important}}
+@media (max-width:639px){.lang{padding-inline:12px;gap:8px;font-size:13px}.nav__toggle{margin-inline-start:0!important}}
 @media (min-width:640px){.nav__cta{display:block;margin:0}}
-@media (min-width:1024px){.nav__logo{height:46px;padding:0 18px}.nav__logo img{height:22px}.nav__links{margin-inline-start:40px;gap:32px}.nav__end{margin-inline-start:auto}}
+@media (min-width:1024px){.nav__logo{height:46px;padding:0 18px}.nav__logo .logo{height:24px}.nav__links{margin-inline-start:40px;gap:32px}.nav__end{margin-inline-start:auto}}
 .sheet{background:var(--bg)}
 .sheet a:not(.btn){font-family:var(--f-display);font-weight:800;font-size:30px;font-variation-settings:"wdth" 72;text-transform:uppercase;border-bottom-color:var(--line)}
 html[lang="ar"] .sheet a:not(.btn){font-variation-settings:normal;text-transform:none;font-size:22px}
@@ -101,11 +105,13 @@ html[lang="ar"] .sheet a:not(.btn){font-variation-settings:normal;text-transform
 .hero h1{font:600 clamp(28px,7.4vw,34px)/1.16 var(--f-text);letter-spacing:-.02em;max-width:20ch;color:var(--ink)}
 html[lang="ar"] .hero h1{font-family:var(--f-display);font-weight:700;letter-spacing:0;line-height:1.5;font-size:clamp(24px,6.4vw,30px)}
 .hero .lead{color:var(--muted);font-size:16px;max-width:38ch;margin:16px 0 24px}
+.hero__k{font:600 13px/1.5 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+html[lang="ar"] .hero__k{letter-spacing:0;text-transform:none;font-size:15px;font-family:var(--f-display);font-weight:500}
 .stage{position:relative;container-type:inline-size;aspect-ratio:4/5;max-height:72svh}
 .stage__ph{position:absolute;inset:0 0 9cqi 0;border-radius:var(--r-lg);overflow:hidden;background:var(--stone-2)}
 .stage__ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
-.word{position:absolute;inset-inline:0;bottom:0;display:flex;justify-content:space-between;direction:ltr;font-family:"Archivo",sans-serif;font-weight:800;font-variation-settings:"wdth" 62;font-stretch:62%;font-size:28cqi;line-height:.76;letter-spacing:0;color:var(--ink);user-select:none;pointer-events:none;overflow:hidden;padding-top:.04em}
-.word > span{display:block}
+.word{position:absolute;inset-inline:0;bottom:0;direction:ltr;color:var(--ink);user-select:none;pointer-events:none;overflow:hidden}
+.word > svg{display:block;width:100%;height:auto;overflow:visible}
 .word--on{color:#fff;clip-path:inset(100% 0 0 0)}
 /* phone: the photograph fills the first screen edge to edge, KNITWORK is set across its foot in white,
    and a navy panel with a slanted top carries the line and the action, running on into the services band. */
@@ -123,6 +129,7 @@ html[lang="ar"] .hero h1{font-family:var(--f-display);font-weight:700;letter-spa
   .hero h1{color:#fff;font:800 clamp(32px,9.6vw,42px)/.94 var(--f-display);font-stretch:72%;font-variation-settings:"wdth" 72;text-transform:uppercase;letter-spacing:-.005em;max-width:none}
   html[lang="ar"] .hero h1{font:800 clamp(28px,8vw,34px)/1.4 var(--f-display);font-variation-settings:normal;text-transform:none;letter-spacing:0}
   .hero .lead{display:none}
+  .hero__k{color:var(--on-navy-2);margin-bottom:10px}
   .hero .btn-row{margin-top:22px}
   .hero .btn-row .btn{width:100%;justify-content:space-between;background:#fff;color:var(--navy)}
   .hero .btn-row .btn .disc{background:var(--navy);color:#fff}
@@ -140,73 +147,85 @@ html[lang="ar"] .hero h1{font-family:var(--f-display);font-weight:700;letter-spa
 @media (min-width:1024px){
   .hero .wrap.hx{display:grid;grid-template-areas:"a";padding-top:20px}
   .hx > *{grid-area:a}
-  .hero__copy{position:relative;z-index:2;align-self:start;width:36%;padding-top:clamp(24px,4.5vh,72px)}
-  .hero h1{font-size:clamp(30px,2.45vw,38px);max-width:18ch}
-  html[lang="ar"] .hero h1{font-size:clamp(26px,2vw,32px);max-width:none}
+  .hero__copy{position:relative;z-index:2;align-self:start;width:37%;padding-top:clamp(24px,4.5vh,72px)}
+  .hero h1{font-size:clamp(34px,3vw,50px);line-height:1.08;letter-spacing:-.025em;max-width:none}
+  html[lang="ar"] .hero h1{font-size:clamp(30px,2.5vw,42px);line-height:1.45;max-width:none}
   .hero .lead{font-size:17px;margin:20px 0 32px}
-  .stage{aspect-ratio:auto;min-height:max(600px,calc(100svh - var(--nav) - 150px))}
+  .stage{aspect-ratio:auto;min-height:max(640px,calc(100svh - var(--nav) - 104px))}
   .stage__ph{inset:0 0 0 40%}
   html[dir="rtl"] .stage__ph{inset:0 40% 0 0}
-  .stage .word{bottom:2.4cqi}
+  .stage .word{bottom:0;color:var(--navy)}
+  .stage .word--on{color:#fff}
   .stage__ph img{object-position:50% 46%}
-  .word{font-size:30cqi}
+  /* a navy shade under the brand word, so its white letters read on the light photograph */
+  .stage__ph::after{content:"";position:absolute;inset:auto 0 0;height:52%;background:linear-gradient(to top,rgba(7,7,54,.62),rgba(7,7,54,.28) 45%,rgba(7,7,54,0));pointer-events:none}
 }
 
-/* the band: d18's slanted dark strip, here navy, carrying the four services */
+/* the band: d18's slanted dark strip, here navy, carrying the eight services */
 .band{position:relative;margin-top:-1px;padding:48px 0 0;color:var(--on-navy);isolation:isolate}
 .band::before{content:"";position:absolute;inset:0 0 -44px;z-index:-1;background:var(--navy);transform:skewY(calc(2deg * var(--dir)));transform-origin:var(--o,left) top}
 html[dir="rtl"] .band::before{--o:right}
 .band .wrap{display:grid;gap:20px}
 .band__t{font:600 13px/1.6 var(--f-text);letter-spacing:.1em;text-transform:uppercase;color:var(--on-navy-2);max-width:26ch}
 html[lang="ar"] .band__t{letter-spacing:0;font-size:15px;text-transform:none}
-.band ul{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.band a{display:flex;align-items:center;gap:12px;min-height:56px;padding:8px 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;border:1px solid var(--line-navy);transition:background-color .2s,border-color .2s,transform .2s var(--ease)}
+.band ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:639px){.band a{gap:10px;padding:8px 10px;font-size:14px;hyphens:auto}.band a svg{width:20px;height:20px}}
+.band a{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 12px;border-radius:12px;color:#fff;text-decoration:none;font-weight:600;font-size:15px;line-height:1.3;border:1px solid var(--line-navy);transition:background-color .2s,border-color .2s,transform .2s var(--ease)}
 .band a svg{width:24px;height:24px;flex:none;opacity:.9}
 .band a:hover{background:var(--navy-2);border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
 @media (min-width:1024px){
   .band{padding:88px 0 0}
   .band .wrap{grid-template-columns:minmax(0,3fr) minmax(0,9fr);align-items:center;gap:48px}
-  .band ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .band ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px}
   .band a{min-height:64px;padding:10px 16px;font-size:16px;border-color:transparent}
-  .band a + a{border-inline-start-color:var(--line-navy)}
+  .band li:not(:nth-child(4n+1)) a{border-inline-start-color:var(--line-navy)}
 }
 
-/* studio: d18's about block. Text, two photographs on a ring, the figures in their own column */
+/* about: d18's about block. The network in one sentence with its two ways in, two photographs on a ring, the figures in a column */
+.stmt{font:600 clamp(25px,6.6vw,32px)/1.3 var(--f-text);letter-spacing:-.02em;color:var(--ink);max-width:30ch}
+html[lang="ar"] .stmt{font:700 clamp(21px,5.6vw,27px)/1.75 var(--f-display);letter-spacing:0}
+.ab__acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ab__acts .btn{min-height:52px}
+.ab__acts .btn--secondary{padding-inline:22px}
+@media (max-width:639px){.ab__acts .btn{flex:1 1 100%;justify-content:space-between}.ab__acts .btn--secondary{justify-content:center}}
 .std{display:grid;gap:40px}
 .std .hd{margin-bottom:0}
-.std h2.cap{font-size:clamp(38px,10vw,52px)}
 .pics{position:relative;height:440px}
-#studio{overflow-x:clip}
+#about{overflow-x:clip}
 .pics::before{content:"";position:absolute;width:240px;height:240px;top:6px;inset-inline-start:-12px;border-radius:50%;border:46px solid var(--stone-2);border-inline-end-color:transparent;transform:rotate(calc(45deg * var(--dir)))}
 .pics .ph{position:absolute;border-radius:14px}
 .pics .p1{inset-block:0;inset-inline-end:0;width:64%}
 .pics .p2{bottom:0;inset-inline-start:0;width:42%;height:52%;box-shadow:0 0 0 8px var(--bg)}
-.figs{display:grid;grid-template-columns:1fr 1fr;gap:28px 16px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px}
 .figs li{display:grid;gap:6px;align-content:start}
 .figs b{font:800 52px/.9 var(--f-display);font-variation-settings:"wdth" 70;font-stretch:70%;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 html[lang="ar"] .figs b{font-family:"Archivo",sans-serif}
 .figs b small{font-size:.42em;font-weight:700;margin-inline-start:4px;font-variation-settings:"wdth" 100}
 html[lang="ar"] .figs b small{font-family:var(--f-display)}
 .figs li > span{font-size:15px;line-height:1.45;color:var(--muted);max-width:16ch}
-@media (min-width:640px){.pics{height:520px}.figs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:639px){.figs b{font-size:42px}.figs li > span{font-size:14px}}
+@media (min-width:640px){.pics{height:520px}}
 @media (min-width:1024px){
   .std{grid-template-columns:minmax(0,4.2fr) minmax(0,5fr) minmax(0,1.6fr);gap:48px;align-items:center}
-  .std h2.cap{font-size:clamp(40px,3.2vw,52px)}
-  html[lang="ar"] .std h2.cap{font-size:clamp(32px,2.6vw,42px)}
+  .stmt{font-size:clamp(24px,1.9vw,30px)}
+  html[lang="ar"] .stmt{font-size:clamp(20px,1.6vw,25px)}
   .pics{height:600px}
   .pics::before{width:420px;height:420px;border-width:76px;top:20px;inset-inline-start:-70px}
   .figs{grid-template-columns:1fr;gap:36px}
   .figs b{font-size:60px}
 }
 
-/* services: d18's portfolio heading set on two offset lines, four tall photographed cards */
+/* services: d18's portfolio heading set on two offset lines, eight tall cards in two rows */
 .sh{display:grid;gap:12px;margin-bottom:36px}
 .sh .l2{display:flex;align-items:baseline;gap:20px;flex-wrap:wrap}
 .sh p{color:var(--muted);max-width:44ch}
 @media (min-width:1024px){.sh{grid-template-columns:1fr auto;align-items:end;margin-bottom:56px}.sh .l2{padding-inline-start:12%}.sh p{font-size:18px;max-width:36ch}}
 .grid4{display:grid;gap:28px}
-.sc{display:grid;gap:16px;color:inherit;text-decoration:none}
+.sc{display:grid;gap:16px;align-content:start;color:inherit;text-decoration:none}
 .sc .ph{aspect-ratio:4/3;border-radius:14px}
+.ph--ico{display:grid;place-items:center;color:#fff;background:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.5px) 0 0/16px 16px,var(--navy)}
+.ph--ico svg{width:28%;height:auto;transition:transform .5s var(--ease)}
+.sc:hover .ph--ico svg{transform:scale(1.06)}
 .sc .row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line-strong)}
 .sc .no{font:800 15px/1 "Archivo",sans-serif;letter-spacing:.06em;color:var(--muted)}
 .arw{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-strong);color:var(--ink);transition:background-color .2s,color .2s,border-color .2s,transform .25s var(--ease)}
@@ -218,7 +237,7 @@ html[lang="ar"] .sc h3{font-family:var(--f-display);letter-spacing:0;line-height
 .sc{transition:transform .25s var(--ease)}
 .sc:hover{transform:translateY(-2px)}
 .hint,.kn-dots{display:none}
-/* phone: the four services become one row you swipe, the next card showing at the edge; dots mark the one in front */
+/* phone: the eight services become one row you swipe, the next card showing at the edge; dots mark the one in front */
 @media (max-width:639px){
   .sh{margin-bottom:24px}
   .hint{display:inline-flex;align-items:center;gap:6px;justify-self:end;font:700 14px/1 var(--f-text);color:var(--muted);white-space:nowrap}
@@ -348,17 +367,17 @@ html[dir="rtl"] .req select{background-position:left 16px center}
 /* footer: navy, the brand word once more at its foot */
 .ft{background:var(--navy);color:var(--on-navy-2);padding:56px 0 0;margin-top:72px;font-size:15px;overflow:hidden}
 .ft__top{display:grid;gap:24px;padding-bottom:28px;border-bottom:1px solid var(--line-navy)}
-.ft__brand img{height:28px;width:auto;margin-bottom:14px}
+.ft__logo{display:block;color:#fff;margin-bottom:14px}.ft__logo .logo{height:30px}
 .ft__brand p{max-width:36ch}
 .ft nav{display:flex;flex-wrap:wrap;gap:4px 28px}
 .ft a{color:#fff;text-decoration:none;min-height:44px;min-width:44px;display:inline-flex;align-items:center;transition:color .2s}
 .ft a:hover{color:var(--on-navy-2)}
 .ft__bot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:16px 0 4px;font-size:14px}
-.ft .stage-f{container-type:inline-size;position:relative;height:17cqi;margin-top:24px}
-.ft .word{color:rgba(255,255,255,.07);font-size:30cqi;bottom:-6cqi}
+.ft .stage-f{container-type:inline-size;position:relative;height:25cqi;margin-top:24px}
+.ft .word{color:rgba(255,255,255,.07);bottom:-1cqi}
 .ft{padding-bottom:var(--bar)}
 @media (max-width:639px){.ft{padding-bottom:calc(84px + env(safe-area-inset-bottom))}}
-@media (min-width:1024px){.ft{margin-top:128px;padding-top:80px}.ft__top{grid-template-columns:1fr auto;align-items:end}.ft__brand img{height:32px}}
+@media (min-width:1024px){.ft{margin-top:128px;padding-top:80px}.ft__top{grid-template-columns:1fr auto;align-items:end}.ft__logo .logo{height:34px}}
 
 .actionbar{background:rgba(232,232,230,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .actionbar .btn{justify-content:space-between}
@@ -379,11 +398,12 @@ p{text-wrap:pretty}
 @keyframes kn-swing{from{transform:skewY(0) scaleY(.2)}}
 html.kn-m .stage__ph{animation:kn-open 1100ms var(--m-io) 100ms both}
 html.kn-m .stage__ph img{animation:kn-settle 1800ms var(--m-smooth) 100ms both}
-html.kn-m .word:not(.word--f) > span{animation:kn-up 900ms var(--m-smooth) both;animation-delay:calc(420ms + var(--n) * 55ms)}
+html.kn-m .word:not(.word--f) > svg{animation:kn-up 1000ms var(--m-smooth) 420ms both}
 html.kn-m .word--on{animation:kn-fade 500ms ease-out 1000ms both}
 html.kn-m .hero__copy > *{animation:kn-rise 800ms var(--m-smooth) both}
 html.kn-m .hero__copy > :nth-child(2){animation-delay:90ms}
 html.kn-m .hero__copy > :nth-child(3){animation-delay:180ms}
+html.kn-m .hero__copy > :nth-child(4){animation-delay:270ms}
 html.kn-m .nav .wrap{animation:kn-fade 700ms ease-out 200ms both}
 html.kn-m .band::before{animation:kn-swing 900ms var(--m-smooth) 700ms both}
 html.kn-m .band .wrap{animation:kn-fade 700ms ease-out 1000ms both}
@@ -413,6 +433,8 @@ html.kn-m{scroll-behavior:smooth}
 </style>
 </head>
 <body>
+<!-- the logo, from the client's file (Logo/Knitwork eg/SVG Files/logo option white.svg): the mark and the wordmark with eg, drawn in currentColor -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><g id="kn-ic" fill="currentColor"><g><g><path d="M32.52,113.63c-7.28,2.08-15.86,5.06-21.77,9.67-4.21,3.29-6.7,8.29-2.89,12.63,1.65,1.88,3.8,3.13,6.06,4.24.28.13.38.5.27.76-.07.17-.33.32-.66.22-4.52-1.34-8.79-3.4-11.56-7.27-3.95-5.51-1.5-11.81,3.24-16.12,2.87-2.62,6.08-4.55,9.6-6.21,8.97-4.22,20.83-6.9,30.71-8.84l23.28-4.59c26.36-5.19,67.74-17.72,86.74-36.94,1.84-1.85,3.4-3.75,4.83-5.92,3.04-4.62,4.38-10.46.87-14.95-3.43-4.39-10.99-6.21-16.53-6.61-.33-.03-.51-.26-.55-.47-.04-.28.17-.55.54-.58,7.44-.53,14.74-.21,21.75,2.44,2.91,1.1,5.46,2.6,7.7,4.74,3.5,3.32,4.8,8.13,3.54,12.81-3.23,11.97-18.1,21.4-28.71,27.02-14.52,7.41-29.8,12.91-45.58,17.34-7.12,10.88-15.64,21.25-25.66,29.66-8.48,7.21-21.61,15.57-32.9,13.29-2.45-.49-4.51-1.59-6.4-3.22-3.24-2.77-5.95-5.99-8.33-9.53-.18-.26-.23-.56,0-.8.17-.18.43-.18.78.03,7.74,4.65,16.97,1.54,24.34-2.9,8.25-5.1,15.38-12.2,21.48-19.75l-27.98,5.9C43.2,110.84,37.94,112.09,32.52,113.63Z"/><path d="M7.96,137.79c-5.21-2.86-8.79-8.05-5.99-14.04,2.47-5.29,8.21-8.95,13.48-11.39,9.12-4.22,20.89-6.84,30.9-8.81l21.88-4.31c18.37-3.61,38.98-9.57,56.09-17.13,12.82-5.66,30.16-15.05,37.42-27.16,3.74-6.26,3.78-13.41-2.35-17.72-2.75-1.94-5.89-2.94-9.11-3.83,7.97.07,17.23,1.58,23.05,7.02,3.42,3.2,4.6,7.66,3.34,12.16-3.26,11.58-18.15,21.01-28.57,26.39-26.36,13.59-58.75,21.32-87.78,27.24l-21.16,4.65c-5.21,1.15-10.13,2.63-15.13,4.44-4.27,1.55-8.29,3.33-12.04,5.84-5.27,3.55-9.43,8.98-5.43,14.74C6.92,136.54,7.6,136.75,7.96,137.79Z"/><path d="M39.08,136c-2.62-2.32-4.87-4.68-6.94-7.69,7.02,2.72,13.71,1.15,20.34-2.08,10.22-5.35,18.68-13.87,25.92-22.9l23.49-5.85c-4.79,7.31-10.07,13.85-15.9,20.08-3.95,4.1-7.98,7.82-12.5,11.25-4.6,3.48-9.42,6.44-14.81,8.51C52.33,139.76,44.45,140.77,39.08,136Z"/></g><g><path d="M94.21,38.54c-8.31,7.25-13.94,15.89-18.87,25.89-4.42-2.94-8.5-6.01-12.56-9.23-.44-.34-.44-.7-.21-1.18,8.01-16.63,20.86-30.34,37.99-37.64,4.93-2.1,9.95-3.39,15.28-3.73,3.78-.17,7.34.24,10.83,1.59,5.62,3.66,9.94,8.67,13.15,14.52.14.27.19.46.17.69-.02.16-.4.49-.61.35-9.35-6.61-20.76-5.04-30.84-.56C103.27,31.58,98.66,34.72,94.21,38.54Z"/><path d="M112.9,26.46c-12.57,4.18-22.94,13.11-30.55,23.84-2.78,4.06-5.16,8.17-7.41,12.73-3.93-2.73-7.72-5.54-11.48-8.58,3.33-6.92,7.48-13.26,12.53-18.99,9.54-10.84,23.66-19.98,38.16-21.67,4.11-.48,8.02-.08,11.92,1.26,4.86,3.21,8.85,7.36,11.87,12.57C129.75,23.21,121.48,23.71,112.9,26.46Z"/></g><g><path d="M70.48,152.1c-7.08-.22-15.12-4.12-21.23-7.68-.24-.14-.31-.43-.29-.62s.28-.48.59-.42c13.42,2.86,27.82-5.84,37.77-14.5,6.15-5.35,11.47-11.36,16.38-17.87,3.21-4.3,6.02-8.63,8.92-13.39,3.7,3.48,6.82,7.02,9.88,10.96-3.73,6.86-7.95,13.37-12.9,19.42C100.52,139.22,85.53,152.56,70.48,152.1Z"/><path d="M71.97,151.16c-6.93.09-13.81-2.95-19.87-6.3,4.56.26,8.71-.26,12.93-1.55,4.09-1.3,7.79-3.08,11.49-5.27,5.31-3.19,10.07-6.95,14.58-11.22,6.55-6.28,12.26-13.17,17.29-20.71l4.44-6.98c3.07,3.12,5.89,6.17,8.49,9.56-6.86,12.24-15.38,23.77-26.37,32.52C88.17,146.42,80.64,150.74,71.97,151.16Z"/></g><g><path d="M84.95,79.4c-2.47,4.5-5.38,8.53-8.76,12.63-16.52-9.59-40.41-25.35-48.84-42.65-2.98-6.12-3.87-12.59.2-18.31,2.24-3.15,4.8-5.91,7.71-8.47.14-.12.5,0,.58.09.11.11.25.37.13.63-2.26,5-1.25,10.05,1.3,14.81,3.87,7.22,10.88,13.87,17.26,19.09,9.47,7.75,19.98,14.79,30.51,21.07C85.29,78.63,85.2,78.95,84.95,79.4Z"/><path d="M75.95,90.78c-12.33-7.28-25.03-15.64-35.25-25.57-7.3-7.09-17.54-19.4-14.27-29.81.54-1.71,1.53-3.13,2.54-4.59,1.58-2.09,3.19-3.98,5.24-5.84-1.18,5.1-.04,9.5,2.31,13.92,4.13,7.35,10.47,13.26,16.91,18.7,9.7,7.86,19.92,14.92,30.69,21.26C81.78,83.13,79.01,86.92,75.95,90.78Z"/></g><g><path d="M91.1,14.36c-8.07,4.33-14.92,10.2-20.85,17.07-5.15,5.96-9.21,12.59-12.69,19.83-3.48-2.66-6.31-5.59-9.21-8.72q4.27-10.17,11.07-18.74c7.14-8.93,16.73-16.73,27.64-20.38,7.62-2.55,11.95-2.45,19.58-.19,4.35,1.29,8.3,3.24,12.24,5.43.25.14.3.45.19.66-.07.14-.26.32-.56.26C108.93,7.42,99.79,9.69,91.1,14.36Z"/><path d="M88.74,14.53c-13.96,8.15-24.6,20.78-31.52,35.18-2.79-2.28-5.23-4.74-7.71-7.37q4.55-10.56,11.9-19.37c3.86-4.67,8.22-8.62,13.18-12.06,6.24-4.33,14.63-8.2,22.24-8.39,5.47-.14,13.56,2.67,18.58,5.43-5.02-.45-9.61-.08-14.32,1.23C96.71,10.44,92.68,12.22,88.74,14.53Z"/></g><g><path d="M66.03,93.38c.41.24.51.37.47.67-.04.21-.26.4-.59.48l-20.09,4.61-6.26-4.57c-4.92-3.6-9.19-7.79-13.14-12.45-5.53-6.63-10.49-14.65-11.51-23.36.9-6.19,3.16-11.92,6.25-17.29.18-.32.32-.47.65-.45.25.02.49.25.44.62-.82,5.63,1.16,11.13,3.98,16.01,2.3,3.98,5,7.51,8.1,10.91C43.41,78.53,54.37,86.58,66.03,93.38Z"/><path d="M64.7,93.75l-18.68,4.31c-4.85-3.37-9.36-6.83-13.53-10.9-4.72-4.58-8.77-9.56-12.04-15.26-2.28-4.1-3.94-8.32-4.53-13,.74-5.28,2.53-10.2,5.02-14.95.23,1.61.17,2.93.52,4.36,1.64,7.59,6.37,14.36,11.47,20.15,4.48,5.08,9.39,9.52,14.7,13.73C53.09,86.46,58.73,90.23,64.7,93.75Z"/></g><g><path d="M112.47,148.78c-9.53,4.36-18.71,5.53-29.11,5.02-.24-.02-.39-.31-.4-.45-.02-.19.09-.47.41-.57,13.88-3.92,24.81-12.52,33.53-23.87,3.4-4.42,6.21-9.08,8.76-14.01.14-.26.24-.42.46-.45.32-.04.49.14.66.43,1.73,2.96,3.13,6.03,3.77,9.38,1.09,5.72-.69,11.03-4.71,15.12C121.96,143.32,117.55,146.46,112.47,148.78Z"/><path d="M111.77,148c-7.93,3.59-16.41,5.2-25.22,4.88,6.14-2.15,11.73-5.05,16.89-9.01,4.57-3.41,8.5-7.36,12.19-11.72,4.11-4.98,7.54-10.25,10.6-16.14,4.45,7.38,5.4,15.63-.65,22.16C121.68,142.37,117.11,145.56,111.77,148Z"/></g><g><path d="M148.29,63.29c-4.08,3.48-8.49,6.35-13.26,8.99-9.59-11.77-23.11-22.14-37.48-26.82-.21-.07-.33-.25-.36-.37-.06-.21.01-.43.24-.64,4.48-4.03,9.47-7.4,15.03-9.79.48-.21,1.07.29,1.46.47,13.39,5.87,26.14,15.13,34.47,27.25C148.59,62.66,148.65,62.98,148.29,63.29Z"/><path d="M135.25,71.01c-6.67-8.1-14.65-14.88-23.63-20.22-4.22-2.41-8.41-4.51-12.96-6.04,4.25-3.87,8.93-6.76,13.99-9.11,7.68,3.33,14.84,7.45,21.29,12.75,5.15,4.17,9.68,8.84,13.49,14.32C143.62,65.96,139.53,68.55,135.25,71.01Z"/></g><g><path d="M44.3,38.52c-2.16-2.39-3.91-4.94-4.97-7.9-2.46-6.93,1.04-12.23,6.27-16.72s11.41-7.91,18.09-10.11c5.69-1.88,11.51-2.74,17.47-2.97.28-.01.47.19.55.32.1.17.06.54-.26.66-16.91,6.33-29.45,20.06-36.21,36.6-.08.22-.2.31-.32.35C44.74,38.8,44.51,38.76,44.3,38.52Z"/><path d="M44.58,37.32c-4.18-4.79-6.82-10.79-3.6-16.52,1.02-1.81,2.25-3.3,3.76-4.74,3.9-3.74,8.34-6.63,13.26-8.96,6.29-2.79,12.87-4.66,19.96-5.01C62.28,9.17,51.27,21.75,44.58,37.32Z"/></g><g><path d="M127.83,76.05c-5.56,2.86-11.31,5.19-17.28,7.45-6.02-5.39-12.41-10.14-19.4-14.13-2.86-1.66-5.66-3-8.8-4.32,2.57-5.56,5.71-10.44,9.64-15.08,13.4,5.3,26.47,14.32,36.05,25.02.2.22.31.36.26.62C128.27,75.81,128.11,75.91,127.83,76.05Z"/><path d="M110.73,82.36c-6.11-5.48-12.68-10.21-19.79-14.27l-7.27-3.54c2.34-4.78,5.18-9.25,8.66-13.41,8.41,3.45,16.11,8,23.21,13.58,4.16,3.22,7.95,6.65,11.46,10.62C121.7,78.07,116.3,80.2,110.73,82.36Z"/></g><g><path d="M133.58,134.91c-.28.26-.7.02-.8-.13s-.12-.4.03-.69c2.57-4.68,3-10.01,1.63-15.2-2.26-8.53-7.96-15.91-13.5-22.67-.28-.34.12-.63.41-.73,5.86-2.01,11.51-4.18,17.36-6.75,4.91,7.38,9.02,16.49,7.84,25.38C145.33,122.34,139.58,129.32,133.58,134.91Z"/><path d="M134.86,132.24c1.47-4.12,1.72-8.28.79-12.49-1.94-8.8-7.72-16.58-13.41-23.51,5.49-1.87,10.73-3.89,16.11-6.26,1.98,3.12,3.69,6.3,5.08,9.75,1.3,3.4,2.17,6.77,2.33,10.44C146.01,118.94,140.92,126.19,134.86,132.24Z"/></g><g><path d="M37.91,100.04c.29.2.37.29.43.45.08.17,0,.56-.3.64-5.62,1.39-11.08,2.96-16.68,4.73-7.24-10.13-9.09-24.02-7.32-36.1.04-.31.25-.43.43-.46.27-.04.52.12.6.46C17.91,81.78,27.93,92.93,37.91,100.04Z"/><path d="M36.75,100.42c-5.15,1.34-10.05,2.65-15.04,4.31-6.12-9.27-8.19-21.13-6.98-32.21C18.72,84,27.07,93.22,36.75,100.42Z"/></g><g><path d="M152.47,60.53c0,.23-.25.43-.39.44-.17.02-.36-.06-.55-.25-6.6-12.44-17.38-21.7-30-27.74-.23-.11-.28-.33-.27-.48.02-.15.1-.31.32-.44,7.32-1.39,15-1.52,21.13,3.04,1.65,1.22,2.87,2.69,3.79,4.53C150.21,46.02,152.65,53.09,152.47,60.53Z"/><path d="M149.35,47.97c1.14,3.44,2,6.67,2.04,10.32-6.57-11.04-16.42-19.67-27.93-25.5,5.52-1.03,11.52-.91,16.35,1.65,1.73.98,3.44,2.03,4.58,3.71C146.46,41.2,147.96,44.45,149.35,47.97Z"/></g><g><path d="M44.15,123.17c-6.21,2.32-12.89,1.94-17.99-2.37-.16-.14-.22-.41-.19-.55s.15-.29.38-.38c10.33-4.05,22.04-6.34,33-8.42.27-.05.46.07.55.16s.16.45,0,.61C55.46,116.66,50.06,120.97,44.15,123.17Z"/><path d="M52.77,117.13c-7.4,5.66-17.17,9.46-25.32,3.4l9.3-3.07c6.95-1.86,13.77-3.39,21.03-4.67L52.77,117.13Z"/></g><g><path d="M149.69,109.61l-.04-5.74c-.47-5.96-2.14-11.66-4.87-16.96-.21-.43-.13-.78.33-.99,3.88-1.73,7.57-3.65,11.15-5.94.19-.12.39-.15.53-.11.16.04.35.28.35.55.27,9.9-2.44,20.52-6.52,29.46-.11.25-.4.25-.53.21C149.94,110.05,149.69,109.87,149.69,109.61Z"/><path d="M154.63,94.82c-1,4.31-2.22,8.32-3.87,12.11-.08-7.22-1.78-13.88-4.95-20.24,3.55-1.56,6.94-3.35,10.35-5.46C156.18,85.95,155.68,90.28,154.63,94.82Z"/></g><g><path d="M103.05,86.1c-5.69,1.91-11.4,3.45-17.29,4.62-.22.05-.38-.09-.45-.18-.09-.12-.15-.38,0-.58,1.88-2.48,3.53-5.01,5.04-7.74l2.27-4.89c.16-.35.81-.07,1.04.08,3.43,2.24,6.51,4.8,9.49,7.61.2.19.37.33.35.58C103.49,85.8,103.34,86,103.05,86.1Z"/><path d="M102.07,85.38c-5.01,1.64-9.88,3-15.13,4.1,2.51-3.6,4.77-7.1,6.32-11.16C96.4,80.44,99.23,82.69,102.07,85.38Z"/></g></g></g><g id="kn-wm" fill="currentColor"><g><g><path d="M200.68,137.85V.76l31.65.08.11,67.44,35.53-36.23L298.84.82l45.36.08-87.59,83.71-19.21,19.42c-8.15,8.24-15.72,16.45-24.61,23.89L200.68,137.85Z"/><polygon points="679.75 39 710.24 39.01 665.53 137.77 646.95 137.8 623.23 85.85 599.35 137.76 580.85 137.78 536.01 39 566.59 38.99 591.42 97.47 617.52 38.96 628.87 38.97 655.17 97.55 679.75 39"/><path d="M381.27,64.58c-6.31-.72-12.4.5-17.02,4.73-3.86,3.55-5.98,8.6-5.99,14.04l-.14,46.54c-10.25-6.29-19.19-13.31-27.95-20.98l.08-29.57c.47-16.51,10.01-30.55,25.04-37.06,8.15-3.54,16.51-4.78,25.53-4.52,24.31.73,42.81,16.29,44.35,41.15l.02,58.85-28.03.05-.1-55.59C396.84,72.81,390.77,65.66,381.27,64.58Z"/><path d="M506.69,92.08c.79,10.85,8.19,18.66,18.74,19.84,9.01,1.01,17.62-1.69,25.08-7.32l10.95,23.55c-10.45,7.62-22.96,11.25-36.1,10.66-26.59-1.32-44.89-18.42-46.83-45.29l-.06-83.3h28.13s0,28.72,0,28.72l19.43.06,11.75,26.21-31.16.06L506.69,92.08Z"/><path d="M323.56,152.84c-13.6-2.42-22.15-10.09-31.53-19.28l-14.4-14.65-23.17-24.24,21.77-21.02,37.75,35.92c8.47,8.01,16.43,15.79,25.52,23.01,13.13,10.76,28.29,16.74,45.6,18.94-12.76,2.49-25.66,3.36-38.8,3.41C338.57,154.72,331.34,154.33,323.56,152.84Z"/><g><rect x="437.74" y="38.94" width="28.27" height="98.89"/><circle cx="451.85" cy="15.76" r="15.76"/></g><g><polygon points="992.82 137.62 957.65 137.82 925.85 99.89 914 110.8 913.97 137.8 885.77 137.73 885.79 .87 913.98 .82 914 81.42 956.17 39 993.02 39.07 946.98 83.77 992.82 137.62"/><path d="M850.16,82.17l-.33,55.62h-28.01s-.04-54.94-.04-54.94c0-10.31,2.74-19.8,8.87-27.97,10.82-13.74,26.17-17.62,43.55-17.09l-.02,27.04C862.17,63.37,850.22,70.17,850.16,82.17Z"/></g><path d="M807.06,68.76c-10.64-26.97-42.05-36.88-68.65-28.08-13.46,4.45-24.49,14.03-29.85,27.15-5.12,12.55-5.37,26.51-.8,39.27,4.42,12.31,13.85,21.94,25.75,27.24,29.5,13.15,67.17.57,75.43-32.12C811.76,91.07,811.29,79.49,807.06,68.76ZM779.85,100.6c-3.94,9.3-12.76,14.63-23.09,14.16-7.78-.36-14.63-3.54-18.9-9.81-5.18-7.6-6.17-17.06-3.6-25.8,3.05-10.38,12.03-16.75,22.77-17.03,10.14-.27,19.31,5.01,23.1,14.6C783.18,84.42,783.08,93,779.85,100.6Z"/></g></g><text x="921.48" y="184.65" font-family="Poppins, sans-serif" font-size="55.2">eg</text></g></defs></svg>
 <!-- Template 7 · Studio (reference d18). Kind: service. Main action: Start a request (the close takes it).
      d18's order: the object hero with the giant word, the slanted band, the studio block with its figures,
      the services as a portfolio, then the process, why us, patterns and providers, questions and the request.
@@ -420,19 +442,19 @@ html.kn-m{scroll-behavior:smooth}
 <header class="nav">
   <div class="wrap">
     <a class="skip-link" href="#top">Skip to content</a>
-    <a class="nav__logo" href="#top" aria-label="Knitwork: home"><img src="assets/knitwork-white-400.png" alt="Knitwork" width="400" height="80"></a>
+    <a class="nav__logo" href="#top" aria-label="Knitwork eg: home"><svg class="logo" viewBox="0 0 993.02 216.23" aria-hidden="true" focusable="false"><use href="#kn-ic"/><use href="#kn-wm"/></svg></a>
     <nav class="nav__links" aria-label="Main menu">
-      <a href="#services">Services</a><a href="#studio">Studio</a><a href="#steps">Process</a><a href="#more">Patterns</a>
+      <a href="#services">Services</a><a href="#about">About</a><a href="#steps">Process</a><a href="#more">Patterns</a>
     </nav>
     <div class="nav__end">
-      <button class="lang" type="button" data-lang-switch aria-label="Switch to Arabic"><span class="lang__opt" data-for="ar" lang="ar"><img class="flag" src="assets/flags/sa.svg" alt="" width="20" height="20"><span class="lang__t">عربي</span></span><span class="lang__opt" data-for="en" lang="en"><img class="flag" src="assets/flags/us.svg" alt="" width="20" height="20"><span class="lang__t">English</span></span></button>
+      <button class="lang" type="button" data-lang-switch aria-label="Switch to Arabic"><span class="lang__o" lang="en" data-l="en">EN</span><span class="lang__sep" aria-hidden="true"></span><span class="lang__o" lang="ar" data-l="ar">عربي</span></button>
       <div class="nav__cta"><a class="btn btn--primary" href="#start">Start a request <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
     </div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Open menu"><span></span></button>
   </div>
 </header>
 <div class="sheet" id="sheet">
-  <a href="#services">Services</a><a href="#studio">Studio</a><a href="#steps">Process</a><a href="#more">Patterns</a><a href="#faq">FAQ</a>
+  <a href="#services">Services</a><a href="#about">About</a><a href="#steps">Process</a><a href="#more">Patterns</a><a href="#faq">FAQ</a>
   <a class="btn btn--primary" href="#start">Start a request</a>
 </div>
 
@@ -440,43 +462,45 @@ html.kn-m{scroll-behavior:smooth}
   <section class="hero" aria-labelledby="h1">
     <div class="wrap hx">
       <div class="hero__copy">
-        <h1 id="h1">Your clothing, made by one accountable team.</h1>
+        <p class="hero__k">Clothing design, sourcing &amp; manufacturing</p>
+        <h1 id="h1">One Network, Endless Possibilities.</h1>
         <p class="lead">Share a concept or a finished tech pack. You receive a written quote, and we manage every stage through to delivery.</p>
         <div class="btn-row"><a class="btn btn--primary" href="#start" data-same-action>Start a request <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
       </div>
       <div class="stage" data-word-stage>
         <div class="stage__ph"><img src="assets/t7/tee.webp" srcset="assets/t7/tee-800.webp 800w, assets/t7/tee.webp 1200w" sizes="(max-width:639px) 1200px, (min-width:1024px) 60vw, 100vw" alt="Cream T-shirt on a dress form beside folded knitwear" width="1200" height="896" fetchpriority="high"></div>
-        <div class="word" aria-hidden="true"><span style="--n:0">K</span><span style="--n:1">N</span><span style="--n:2">I</span><span style="--n:3">T</span><span style="--n:4">W</span><span style="--n:5">O</span><span style="--n:6">R</span><span style="--n:7">K</span></div>
-        <div class="word word--on" aria-hidden="true"><span style="--n:0">K</span><span style="--n:1">N</span><span style="--n:2">I</span><span style="--n:3">T</span><span style="--n:4">W</span><span style="--n:5">O</span><span style="--n:6">R</span><span style="--n:7">K</span></div>
+        <div class="word" aria-hidden="true"><svg viewBox="196 -4 800 214"><use href="#kn-wm"/></svg></div>
+        <div class="word word--on" aria-hidden="true"><svg viewBox="196 -4 800 214"><use href="#kn-wm"/></svg></div>
       </div>
     </div>
     <div class="band">
       <div class="wrap">
-        <p class="band__t">Four services, one request</p>
+        <p class="band__t">Every service, one request</p>
         <ul>
-          <li><a href="#start" data-svc="0"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5 4 20z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5" stroke="currentColor" stroke-width="1.6"/></svg>Design & development</a></li>
-          <li><a href="#start" data-svc="1"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.5"/><path d="M6 8c4 1 8 5 9 11M9 4.6c3 3 5 8 4 15M18.5 7c-4 0-8 2-11 6" stroke="currentColor" stroke-width="1.3"/></svg>Materials & trims</a></li>
-          <li><a href="#start" data-svc="2"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20h18M5 20V9l5 3V9l5 3V5h4v15" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Manufacturing</a></li>
-          <li><a href="#start" data-svc="3"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4l-5 3 2 4 2-1v10h10V10l2 1 2-4-5-3c-.5 1.5-2 2.5-4 2.5S8.5 5.5 8 4z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>Ready-made garments</a></li>
+          <li><a href="#start" data-svc="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 20l4.5-1L19 8.5 15.5 5 5 15.5 4 20z" stroke-linejoin="round"/><path d="M13.5 7l3.5 3.5"/></svg>Design &amp; Graphic Services</a></li>
+          <li><a href="#start" data-svc="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.3 8.4 20 17M8.3 15.6 20 7"/></svg>Pattern Making</a></li>
+          <li><a href="#start" data-svc="2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z" stroke-linejoin="round"/><path d="M18 15l.8 1.9 1.9.8-1.9.8L18 20.4l-.8-1.9-1.9-.8 1.9-.8z" stroke-linejoin="round"/></svg>AI Services</a></li>
+          <li><a href="#start" data-svc="3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M6 8c4 1 8 5 9 11M9 4.6c3 3 5 8 4 15M18.5 7c-4 0-8 2-11 6"/></svg>Fabric &amp; Accessories Sourcing</a></li>
+          <li><a href="#start" data-svc="4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 20h18M5 20V9l5 3V9l5 3V5h4v15" stroke-linejoin="round"/></svg>Garment Manufacturing</a></li>
+          <li><a href="#start" data-svc="5"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z" stroke-linejoin="round"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.3l8.4 4.5" stroke-linejoin="round"/></svg>Packaging &amp; Production Supplies</a></li>
+          <li><a href="#start" data-svc="6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 5.5h16v10H10l-5 4v-4H4z" stroke-linejoin="round"/><path d="M8 10.5h8"/></svg>Consulting &amp; Specialized Services</a></li>
+          <li><a href="#start" data-svc="7"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.75 13.8v5.9M13.8 16.75h5.9"/></svg>Others</a></li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="studio" aria-labelledby="studio-h">
+  <section id="about" aria-labelledby="about-h">
     <div class="wrap std">
       <div class="hd" data-io>
-        <span class="eb">The studio</span>
-        <h2 id="studio-h" class="cap"><span class="ln" style="--n:0"><span>From the first idea</span></span><span class="ln" style="--n:1"><span>to the finished order.</span></span></h2>
-        <p>Knitwork brings design, materials, production and ready-made supply into a single workflow, so every decision, file and quote stays in one place.</p>
-        <a class="lk" href="#steps">See how we work <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <h2 id="about-h" class="stmt">Bringing businesses, manufacturers, suppliers, and industry specialists together to turn needs into opportunities and capabilities into business.</h2>
+        <div class="ab__acts"><a class="btn btn--primary" href="#start">Find What You Need <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="btn btn--secondary" href="#providers">Offer Your Services</a></div>
       </div>
       <div class="pics">
         <div class="ph p1" data-ph data-io><img src="assets/t7/atelier.webp" srcset="assets/t7/atelier-800.webp 800w, assets/t7/atelier.webp 1376w" sizes="(min-width:1024px) 26vw, 64vw" alt="Clothing studio with garment rails and a cutting table" loading="lazy" width="1376" height="768" style="object-position:62% 50%"></div>
-        <div class="ph p2" data-ph data-io style="--i:2"><img src="assets/t7/founder-800.webp" alt="Designer standing in a clothing studio" loading="lazy" width="800" height="800" style="object-position:78% 40%"></div>
+        <div class="ph p2" data-ph data-io style="--i:2"><img src="assets/t7/shirt-800.webp" alt="White shirt and grey trousers on hangers" loading="lazy" width="800" height="597" style="object-position:35% 50%"></div>
       </div>
       <ul class="figs" data-io>
-        <li><b><span class="kn-num" data-to="4">4</span></b><span>services in one workflow</span></li>
         <li><b><span class="kn-num" data-to="50">50</span><small>%</small></b><span>deposit for custom work</span></li>
         <li><b><span class="kn-num" data-to="5">5</span><small>days</small></b><span>to revise a pattern</span></li>
         <li><b><span class="kn-num" data-to="24">24</span><small>hours</small></b><span>to revise a tech pack</span></li>
@@ -487,17 +511,21 @@ html.kn-m{scroll-behavior:smooth}
   <section id="services" aria-labelledby="services-h">
     <div class="wrap">
       <div class="sh" data-io>
-        <h2 id="services-h" class="cap"><span class="ln" style="--n:0"><span>Explore our</span></span><span class="ln l2" style="--n:1"><span>four services.</span></span></h2>
+        <h2 id="services-h" class="cap"><span class="ln" style="--n:0"><span>Explore our</span></span><span class="ln l2" style="--n:1"><span>services.</span></span></h2>
         <p>Choose a service to begin your request. You can start with design or move straight to production.</p>
         <span class="hint" aria-hidden="true">Swipe <svg viewBox="0 0 20 20" fill="none"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </div>
       <div class="grid4">
-        <a class="sc" href="#start" data-svc="0"><div class="ph" data-ph data-io><img src="assets/studio-800.webp" alt="Pattern drawing, fabrics and scissors on a table" loading="lazy" width="800" height="533" style="object-position:40% 50%"></div><div class="row"><span class="no">01</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Design & development</h3><p>Concept, pattern and tech pack, prepared and ready for production.</p></a>
-        <a class="sc" href="#start" data-svc="1"><div class="ph" data-ph data-io style="--i:1"><img src="assets/t7/swatches-800.webp" alt="Fabric swatches, threads and buttons on a table" loading="lazy" width="800" height="597" style="object-position:50% 50%"></div><div class="row"><span class="no">02</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Materials & trims</h3><p>Fabrics, yarns and trims sourced to the specification you set.</p></a>
-        <a class="sc" href="#start" data-svc="2"><div class="ph" data-ph data-io style="--i:2"><img src="assets/t7/floor-800.webp" alt="Seamstress sewing a burgundy garment in a workshop" loading="lazy" width="800" height="597" style="object-position:55% 50%"></div><div class="row"><span class="no">03</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Manufacturing</h3><p>A sample first, then the full run, with quantities agreed in a consultation.</p></a>
-        <a class="sc" href="#start" data-svc="3"><div class="ph" data-ph data-io style="--i:3"><img src="assets/t7/shirt-800.webp" alt="White shirt and grey trousers on hangers" loading="lazy" width="800" height="597" style="object-position:35% 50%"></div><div class="row"><span class="no">04</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Ready-made garments</h3><p>Finished styles available to supply, without a development stage.</p></a>
+        <a class="sc" href="#start" data-svc="0"><div class="ph" data-ph data-io><img src="assets/studio-800.webp" alt="Pattern drawing, fabrics and scissors on a table" loading="lazy" width="800" height="533" style="object-position:40% 50%"></div><div class="row"><span class="no">01</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Design &amp; Graphic Services</h3><p>Garment design, artwork and graphics, prepared for production.</p></a>
+        <a class="sc" href="#start" data-svc="1"><div class="ph" data-ph data-io style="--i:1"><img src="assets/development-800.webp" alt="Technical drawing of a shirt with measurements" loading="lazy" width="800" height="533" style="object-position:50% 50%"></div><div class="row"><span class="no">02</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Pattern Making</h3><p>Custom patterns made to your specification, with revisions within 5 days.</p></a>
+        <a class="sc" href="#start" data-svc="2"><!-- no photograph yet: replace with the client's own --><div class="ph ph--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9z" stroke-linejoin="round"/><path d="M18 15l.8 1.9 1.9.8-1.9.8L18 20.4l-.8-1.9-1.9-.8 1.9-.8z" stroke-linejoin="round"/></svg></div><div class="row"><span class="no">03</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>AI Services</h3><p>AI tools that support your design and production work.</p></a>
+        <a class="sc" href="#start" data-svc="3"><div class="ph" data-ph data-io style="--i:3"><img src="assets/t7/swatches-800.webp" alt="Fabric swatches, threads and buttons on a table" loading="lazy" width="800" height="597" style="object-position:50% 50%"></div><div class="row"><span class="no">04</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Fabric &amp; Accessories Sourcing</h3><p>Fabrics, yarns and accessories sourced to the specification you set.</p></a>
+        <a class="sc" href="#start" data-svc="4"><div class="ph" data-ph data-io><img src="assets/t7/floor-800.webp" alt="Seamstress sewing a burgundy garment in a workshop" loading="lazy" width="800" height="597" style="object-position:55% 50%"></div><div class="row"><span class="no">05</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Garment Manufacturing</h3><p>A sample first, then the full run, with quantities agreed in a consultation.</p></a>
+        <a class="sc" href="#start" data-svc="5"><!-- no photograph yet: replace with the client's own --><div class="ph ph--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z" stroke-linejoin="round"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9M7.8 5.3l8.4 4.5" stroke-linejoin="round"/></svg></div><div class="row"><span class="no">06</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Packaging &amp; Production Supplies</h3><p>Packaging and the supplies your production line needs.</p></a>
+        <a class="sc" href="#start" data-svc="6"><div class="ph" data-ph data-io style="--i:2"><img src="assets/t7/founder-800.webp" alt="Designer standing in a clothing studio" loading="lazy" width="800" height="800" style="object-position:78% 40%"></div><div class="row"><span class="no">07</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Consulting &amp; Specialized Services</h3><p>Online or in person, with the fee shown before you book.</p></a>
+        <a class="sc" href="#start" data-svc="7"><!-- no photograph yet: replace with the client's own --><div class="ph ph--ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><path d="M16.75 13.8v5.9M13.8 16.75h5.9"/></svg></div><div class="row"><span class="no">08</span><span class="arw"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><h3>Others</h3><p>Need something else? Describe it in your request and we will reply.</p></a>
       </div>
-      <div class="kn-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="kn-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </div>
   </section>
 
@@ -508,14 +536,14 @@ html.kn-m{scroll-behavior:smooth}
           <h2 id="steps-h" class="cap"><span class="ln" style="--n:0"><span>Five stages,</span></span><span class="ln" style="--n:1"><span>each one on record.</span></span></h2>
           <p>Every stage is tracked in your account, from the first request to final approval.</p>
         </div>
-        <div class="ph" data-ph data-io><img src="assets/development-800.webp" alt="Technical drawing of a shirt with measurements" loading="lazy" width="800" height="533"></div>
+        <div class="ph" data-ph data-io><img src="assets/ready-800.webp" alt="Shirts on a rail above folded garments" loading="lazy" width="800" height="1148" style="object-position:50% 30%"></div>
       </div>
       <div class="seam" data-seam>
       <ol class="rows">
         <li style="--i:0"><span class="n">01</span><strong>Request</strong><p>Choose a service and attach references, images or measurements.</p></li>
         <li style="--i:1"><span class="n">02</span><strong>Quotation</strong><p>A written scope, cost and timeline to approve before work starts.</p></li>
-        <li style="--i:2"><span class="n">03</span><strong>Production</strong><p>Work begins, and progress updates appear in your account.</p></li>
-        <li style="--i:3"><span class="n">04</span><strong>Quality check</strong><p>Each order is reviewed before dispatch.</p></li>
+        <li style="--i:2"><span class="n">03</span><strong>Execution</strong><p>Work begins, and progress updates appear in your account.</p></li>
+        <li style="--i:3"><span class="n">04</span><strong>Quality check</strong><p>Each order is reviewed before files are delivered or goods are shipped.</p></li>
         <li style="--i:4"><span class="n">05</span><strong>Delivery</strong><p>Receive your order, with revisions available within the agreed period.</p></li>
       </ol>
       </div>
@@ -574,7 +602,7 @@ html.kn-m{scroll-behavior:smooth}
           <a class="lk" href="mailto:hello@knitwork.example?subject=Consultation">Would you rather talk first? Book a consultation <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
         <form class="req" id="request" action="mailto:orders@knitwork.example" method="post" enctype="text/plain" aria-label="Start a request" novalidate>
-          <div class="f"><label for="f-service">Service</label><select id="f-service" name="service"><option>Design & development</option><option>Materials & trims</option><option>Manufacturing</option><option>Ready-made garments</option></select></div>
+          <div class="f"><label for="f-service">Service</label><select id="f-service" name="service"><option>Design &amp; Graphic Services</option><option>Pattern Making</option><option>AI Services</option><option>Fabric &amp; Accessories Sourcing</option><option>Garment Manufacturing</option><option>Packaging &amp; Production Supplies</option><option>Consulting &amp; Specialized Services</option><option>Others</option></select></div>
           <div class="f"><label for="f-qty">Quantity</label><select id="f-qty" name="qty"><option>One sample</option><option>Under 100 pieces</option><option>100 to 500 pieces</option><option>Over 500 pieces</option></select></div>
           <div class="f f--wide"><label for="f-product">Product</label><input id="f-product" name="product" type="text" placeholder="e.g. linen shirts, knitwear, uniforms" autocomplete="off" required aria-describedby="f-product-err"><span class="err" id="f-product-err">Enter the product, for example knitwear.</span></div>
           <button class="btn btn--primary f--wide" type="submit" data-same-action>Send request <span class="disc"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
@@ -588,11 +616,11 @@ html.kn-m{scroll-behavior:smooth}
 <footer class="ft">
   <div class="wrap">
     <div class="ft__top">
-      <div class="ft__brand"><img src="assets/knitwork-white-400.png" alt="Knitwork" width="400" height="80" loading="lazy"><p>Clothing design, sourcing and manufacturing, managed by one team.</p></div>
+      <div class="ft__brand"><span class="ft__logo" role="img" aria-label="Knitwork eg"><svg class="logo" viewBox="0 0 993.02 216.23" aria-hidden="true" focusable="false"><use href="#kn-ic"/><use href="#kn-wm"/></svg></span><p>Clothing design, sourcing and manufacturing, managed by one team.</p></div>
       <nav aria-label="Site links"><a href="#services">Services</a><a href="#steps">Process</a><a href="#providers">Providers</a><a href="#faq">FAQ</a></nav>
     </div>
-    <div class="ft__bot"><span>© 2026 Knitwork</span><a href="#start">Start a request</a></div>
-    <div class="stage-f" data-word-stage><div class="word word--f" aria-hidden="true"><span>K</span><span>N</span><span>I</span><span>T</span><span>W</span><span>O</span><span>R</span><span>K</span></div></div>
+    <div class="ft__bot"><span>© 2026 Knitwork eg</span><a href="#start">Start a request</a></div>
+    <div class="stage-f" data-word-stage><div class="word word--f" aria-hidden="true"><svg viewBox="196 -4 800 214"><use href="#kn-wm"/></svg></div></div>
   </div>
 </footer>
 
@@ -601,52 +629,61 @@ html.kn-m{scroll-behavior:smooth}
 /* Arabic version: every English text node and label has its Arabic in this dictionary */
 (function(){
   var h=document.documentElement,ar=h.lang==='ar',AR={
-"Knitwork Studio: clothing design, sourcing and manufacturing":"Knitwork Studio: تصميم الملابس وتوريد خاماتها وتصنيعها",
 "Knitwork designs, sources and manufactures clothing to your specification, with one team accountable from the first sketch to delivery.":"تصمم Knitwork الملابس وتوفّر خاماتها وتصنّعها وفق مواصفاتك، مع فريق واحد مسؤول من أول رسم حتى التسليم.",
+"Knitwork eg: one network for clothing design, sourcing and manufacturing":"Knitwork eg: شبكة واحدة لتصميم الملابس وتوريد خاماتها وتصنيعها",
+"Knitwork eg: home":"Knitwork eg: الصفحة الرئيسية",
+"Knitwork eg":"Knitwork eg",
+"About":"عن الشبكة",
+"Clothing design, sourcing & manufacturing":"تصميم الملابس وتوريد خاماتها وتصنيعها",
+"One Network, Endless Possibilities.":"شبكة واحدة، إمكانيات بلا حدود.",
+"Every service, one request":"كل الخدمات، وطلب واحد",
+"Design & Graphic Services":"التصميم والجرافيك",
+"Pattern Making":"الباترون",
+"AI Services":"خدمات الذكاء الاصطناعي",
+"Fabric & Accessories Sourcing":"توريد الأقمشة والإكسسوارات",
+"Garment Manufacturing":"تصنيع الملابس",
+"Packaging & Production Supplies":"التعبئة والتغليف ومستلزمات الإنتاج",
+"Consulting & Specialized Services":"الاستشارات والخدمات المتخصصة",
+"Others":"خدمات أخرى",
+"Bringing businesses, manufacturers, suppliers, and industry specialists together to turn needs into opportunities and capabilities into business.":"نجمع أصحاب المشاريع والمصانع والموردين والمتخصصين في صناعة الملابس، لنحول الاحتياجات إلى فرص، والإمكانات إلى أعمال وشراكات مثمرة.",
+"Find What You Need":"اعثر على ما تحتاجه",
+"Offer Your Services":"اعرض خدماتك",
+"services.":"خدماتنا.",
+"Garment design, artwork and graphics, prepared for production.":"تصميم الملابس والرسومات والجرافيك، جاهزة للإنتاج.",
+"Custom patterns made to your specification, with revisions within 5 days.":"باترونات مخصصة وفق مواصفاتك، مع إمكانية التعديل خلال 5 أيام.",
+"AI tools that support your design and production work.":"أدوات ذكاء اصطناعي تدعم أعمال التصميم والإنتاج لديك.",
+"Fabrics, yarns and accessories sourced to the specification you set.":"أقمشة وخيوط وإكسسوارات نوفّرها وفق المواصفات التي تحددها.",
+"Packaging and the supplies your production line needs.":"التغليف والمستلزمات التي يحتاجها خط إنتاجك.",
+"Need something else? Describe it in your request and we will reply.":"تحتاج إلى شيء آخر؟ صِفه في طلبك وسنرد عليك.",
+"Shirts on a rail above folded garments":"قمصان على علّاقة فوق ملابس مطوية",
+"Execution":"التنفيذ",
+"Each order is reviewed before files are delivered or goods are shipped.":"يُراجَع كل طلب قبل تسليم الملفات أو شحن البضاعة.",
 "Skip to content":"انتقل إلى المحتوى",
-"Knitwork: home":"Knitwork: الصفحة الرئيسية",
 "Main menu":"القائمة الرئيسية",
 "Open menu":"فتح القائمة",
 "Switch to Arabic":"Switch to English",
 "Services":"الخدمات",
-"Studio":"الاستوديو",
 "Process":"المراحل",
 "Patterns":"الباترونات",
 "FAQ":"الأسئلة الشائعة",
 "Start a request":"ابدأ طلبك",
-"Your clothing, made by one accountable team.":"ملابسك، يصنعها فريق واحد مسؤول.",
 "Share a concept or a finished tech pack. You receive a written quote, and we manage every stage through to delivery.":"شاركنا فكرتك أو ملفك الفني الجاهز، وستتلقى عرض سعر مكتوباً، ثم نتولى إدارة جميع المراحل حتى التسليم.",
 "Cream T-shirt on a dress form beside folded knitwear":"تيشيرت بلون كريمي على مانيكان بجوار قطع تريكو مطوية",
-"Four services, one request":"أربع خدمات، وطلب واحد",
-"Design & development":"التصميم والتطوير",
-"Materials & trims":"الخامات والمستلزمات",
-"Manufacturing":"التصنيع",
-"Ready-made garments":"الملابس الجاهزة",
-"The studio":"الاستوديو",
-"From the first idea":"من الفكرة الأولى",
-"to the finished order.":"حتى الطلب النهائي.",
-"Knitwork brings design, materials, production and ready-made supply into a single workflow, so every decision, file and quote stays in one place.":"تجمع Knitwork التصميم والخامات والإنتاج والتوريد الجاهز في مسار عمل واحد، لتبقى جميع القرارات والملفات وعروض الأسعار في مكان واحد.",
-"See how we work":"تعرّف على آلية عملنا",
 "Clothing studio with garment rails and a cutting table":"استوديو ملابس به رفوف ملابس وطاولة قص",
 "Designer standing in a clothing studio":"مصممة تقف في استوديو ملابس",
-"services in one workflow":"خدمات في مسار عمل واحد",
 "deposit for custom work":"دفعة مقدمة للأعمال المخصصة",
 "days":"أيام",
 "to revise a pattern":"لتعديل الباترون",
 "hours":"ساعة",
 "to revise a tech pack":"لتعديل الملف الفني",
 "Explore our":"تعرّف على",
-"four services.":"خدماتنا الأربع.",
 "Swipe":"اسحب",
 "Choose a service to begin your request. You can start with design or move straight to production.":"اختر خدمة لبدء طلبك، ويمكنك البدء بالتصميم أو الانتقال مباشرة إلى الإنتاج.",
 "Pattern drawing, fabrics and scissors on a table":"باترون مرسوم وأقمشة ومقص على طاولة",
-"Concept, pattern and tech pack, prepared and ready for production.":"الفكرة والباترون والملف الفني، مُعدّة وجاهزة للإنتاج.",
 "Fabric swatches, threads and buttons on a table":"عينات أقمشة وخيوط وأزرار على طاولة",
-"Fabrics, yarns and trims sourced to the specification you set.":"أقمشة وخيوط ومستلزمات نوفّرها وفق المواصفات التي تحددها.",
 "Seamstress sewing a burgundy garment in a workshop":"خيّاطة تحيك قطعة نبيتية في ورشة",
 "A sample first, then the full run, with quantities agreed in a consultation.":"عينة أولاً ثم الإنتاج الكامل، مع الاتفاق على الكميات في جلسة استشارية.",
 "White shirt and grey trousers on hangers":"قميص أبيض وبنطلون رمادي على علّاقات",
-"Finished styles available to supply, without a development stage.":"موديلات جاهزة للتوريد، دون الحاجة إلى مرحلة تطوير.",
 "Five stages,":"خمس مراحل،",
 "each one on record.":"كلٌّ منها موثّق.",
 "Every stage is tracked in your account, from the first request to final approval.":"تُتابَع كل مرحلة من خلال حسابك، من الطلب الأول حتى الاعتماد النهائي.",
@@ -655,10 +692,8 @@ html.kn-m{scroll-behavior:smooth}
 "Choose a service and attach references, images or measurements.":"اختر الخدمة وأرفق المراجع أو الصور أو المقاسات.",
 "Quotation":"عرض السعر",
 "A written scope, cost and timeline to approve before work starts.":"نطاق وتكلفة وجدول زمني مكتوب تعتمده قبل بدء العمل.",
-"Production":"الإنتاج",
 "Work begins, and progress updates appear in your account.":"يبدأ العمل، وتظهر تحديثات التقدم في حسابك.",
 "Quality check":"فحص الجودة",
-"Each order is reviewed before dispatch.":"يُراجَع كل طلب قبل الشحن.",
 "Delivery":"التسليم",
 "Receive your order, with revisions available within the agreed period.":"استلم طلبك، مع إمكانية طلب التعديلات خلال المدة المتفق عليها.",
 "One team answers":"فريق واحد مسؤول",
@@ -745,20 +780,19 @@ html.kn-m{scroll-behavior:smooth}
   document.querySelector('.nav__toggle').addEventListener('click',function(){setTimeout(f,0)});
   f();
 
-  /* the brand word: sized to fill its stage exactly, and drawn in white wherever it crosses the photograph */
+  /* the brand word (the logo's own lettering) is drawn in white wherever it crosses the photograph */
   function fit(){
     document.querySelectorAll('[data-word-stage]').forEach(function(st){
-      var words=st.querySelectorAll('.word'),ph=st.querySelector('.stage__ph');if(!words.length)return;
-      var W=st.clientWidth,probe=[].filter.call(words,function(w){return w.offsetParent})[0]||words[0];
-      probe.style.justifyContent='flex-start';var fs=parseFloat(getComputedStyle(probe).fontSize),nat=0;
-      probe.querySelectorAll('span').forEach(function(s){nat+=s.getBoundingClientRect().width});
-      probe.style.justifyContent='';
-      if(nat>0){var size=fs*W/nat*.985+'px';words.forEach(function(w){w.style.fontSize=size})}
-      if(!ph)return;
+      var ph=st.querySelector('.stage__ph');if(!ph)return;
       var on=st.querySelector('.word--on');if(!on)return;
       var a=on.getBoundingClientRect(),b=ph.getBoundingClientRect();
       var t=Math.max(0,b.top-a.top),r=Math.max(0,a.right-b.right),btm=Math.max(0,a.bottom-b.bottom),l=Math.max(0,b.left-a.left);
       var rad=parseFloat(getComputedStyle(ph).borderBottomLeftRadius)||0;
+      /* the brand word never rises into the copy: the stage grows until it clears the button */
+      var cp=st.parentNode.querySelector(".hero__copy");
+      if(cp&&innerWidth>=1024){st.style.minHeight="";var w=st.querySelector(".word:not(.word--on) > svg"),gap=Math.max(0,cp.getBoundingClientRect().bottom+40-w.getBoundingClientRect().top);
+        if(gap>0){st.style.minHeight=(st.getBoundingClientRect().height+gap)+"px";a=on.getBoundingClientRect();b=ph.getBoundingClientRect();t=Math.max(0,b.top-a.top);r=Math.max(0,a.right-b.right);btm=Math.max(0,a.bottom-b.bottom);l=Math.max(0,b.left-a.left)}}
+      else if(cp)st.style.minHeight="";
       on.style.clipPath='inset('+t+'px '+r+'px '+btm+'px '+l+'px round '+rad+'px)';
     });
   }
@@ -783,7 +817,7 @@ html.kn-m{scroll-behavior:smooth}
       if(!e.isIntersecting)return;
       links.forEach(function(a){if(a.getAttribute('href')==='#'+e.target.id)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')});
     })},{rootMargin:'-45% 0px -50% 0px'});
-    ['studio','services','steps','why','more','faq','start','top'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s)});
+    ['about','services','steps','why','more','faq','start','top'].forEach(function(id){var s=document.getElementById(id);if(s)spy.observe(s)});
   }
 
   /* request: a service link carries its choice into the form; the product is the one thing the team needs */

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Knitwork: Templates</title>
-<meta name="description" content="Five directions for the new Knitwork website.">
+<meta name="description" content="The chosen direction for the new Knitwork website.">
 <meta property="og:title" content="Knitwork: Templates">
-<meta property="og:description" content="Five directions for the new Knitwork website.">
+<meta property="og:description" content="The chosen direction for the new Knitwork website.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://amrmousaa.github.io/knitwork-preview/assets/knitwork-icon.png">
 <link rel="icon" href="assets/knitwork-icon.png">
@@ -35,25 +35,31 @@ header p{margin:0;color:#a9a9a4;max-width:60ch}
 .sec__head{max-width:1160px;margin:auto;padding:48px 24px 0}
 .sec__head h2{font-size:clamp(24px,3.4vw,34px);margin:6px 0 4px}
 .sec__head p{margin:0;color:#a9a9a4}
+.win{max-width:1160px;margin:auto;padding:24px;display:grid;gap:40px;align-items:center;justify-items:center}
+.win .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:#f3f3f1;color:#111214;font-weight:700;font-size:15px}
+.win .badge svg{width:18px;height:18px}
+.win .txt{display:grid;gap:14px;justify-items:start;max-width:44ch}
+.win h2{margin:0;font-size:clamp(30px,4vw,44px)}
+.win p{margin:0;color:#a9a9a4;font-size:17px;text-align:start;max-width:40ch;line-height:1.6}
+h1{line-height:1.2}
+@media (min-width:860px){.win{grid-template-columns:auto 1fr;gap:72px;justify-items:start}}
+@media (max-width:719px){.win{margin:0 16px}.win .txt{max-width:none;width:100%}.win .txt a{width:100%}}
 </style>
 </head>
 <body>
 <header>
   <img src="assets/knitwork-white-400.png" alt="Knitwork" width="400" height="80">
-  <h1>Three directions for the new design</h1>
-  <p>Open each direction and try it in full. Switch between English and Arabic with the button at the top of each page.</p>
+  <h1>The direction for the new website</h1>
 </header>
-<div class="grid">
-  <div class="opt"><span class="tag">Direction 2</span><h2>Clean and trusted</h2><div class="phone"><iframe src="t2-trust.html?lang=en" title="Direction 2: Clean and trusted" loading="lazy"></iframe></div><p>An organised company you can hand your project to. Clear services and one team responsible for it.</p><a href="t2-trust.html?lang=en">Open direction 2</a></div>
-  <div class="opt"><span class="tag">Direction 4</span><h2>Panorama</h2><div class="phone"><iframe src="t4-panorama.html?lang=en" title="Direction 4: Panorama" loading="lazy"></iframe></div><p>A large photo in warm light with one big word, and the request bar beside it. The stages are photo cards you swipe through.</p><a href="t4-panorama.html?lang=en">Open direction 4</a></div>
-  <div class="opt"><span class="tag">Direction 5</span><h2>Atelier</h2><div class="phone"><iframe src="t5-atelier.html?lang=en" title="Direction 5: Atelier" loading="lazy"></iframe></div><p>A dark editorial workshop: tall condensed headlines, warm cream and one vermilion thread, closing on a giant wordmark.</p><a href="t5-atelier.html?lang=en">Open direction 5</a></div>
+<div class="win opt">
+  <div class="phone"><iframe src="t7-studio.html?lang=en" title="Direction 7: Studio" loading="lazy"></iframe></div>
+  <div class="txt">
+    <span class="badge"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Winner direction</span>
+    <span class="tag">Direction 7</span>
+    <h2>Studio</h2>
+    <p>One photographed garment with a giant two-tone word across it, a slanted navy band, and the five stages sewn together as you scroll.</p>
+    <a href="t7-studio.html?lang=en">Open direction 7</a>
+  </div>
 </div>
-<section class="sec">
-  <div class="sec__head"><span class="tag">New</span><h2>Two more directions</h2><p>Both use the Knitwork navy as their main colour.</p></div>
-<div class="grid">
-  <div class="opt"><span class="tag">Direction 7</span><h2>Studio</h2><div class="phone"><iframe src="t7-studio.html?lang=en" title="Direction 7: Studio" loading="lazy"></iframe></div><p>One photographed garment with a giant two-tone word across it, a slanted navy band, and an editorial studio section.</p><a href="t7-studio.html?lang=en">Open direction 7</a></div>
-  <div class="opt"><span class="tag">Direction 8</span><h2>Network</h2><div class="phone"><iframe src="t8-network.html?lang=en" title="Direction 8: Network" loading="lazy"></iframe></div><p>A blue-toned photo under a two-line menu, the services on a white bar over it, and the figures beside a drawn route.</p><a href="t8-network.html?lang=en">Open direction 8</a></div>
-</div>
-</section>
 </body>
 </html>
